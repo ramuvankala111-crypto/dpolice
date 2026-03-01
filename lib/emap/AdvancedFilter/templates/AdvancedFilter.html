@@ -1,0 +1,176 @@
+﻿<div style="color:navy;font-weight:600">
+  <div class="row m-0 mb-10px" >
+      <label>Date range</label>
+      <div class="w-100"><hr></div>
+      <div class="col-sm-12 p-0">
+
+          <div class="col-sm-6">
+              <label class="radio-inline">
+             
+                  <input data-dojo-attach-point="radPast3" type="radio" name="optradio" value="Past 3 days" checked>Past 3 days
+              </label>
+          </div>
+          <div class="">
+              <label class="radio-inline">
+                  <input data-dojo-attach-point="radPastWeek" type="radio" name="optradio" value="Past week">Past week
+              </label>
+          </div>
+
+      </div>
+      <div class="col-sm-12 p-0">
+
+          <div class="col-sm-6">
+              <label class="radio-inline">
+                  <input data-dojo-attach-point="radPastMonth" type="radio" name="optradio" value="Past month">Past month
+              </label>
+          </div>
+          <div class="">
+              <label class="radio-inline">
+                  <input data-dojo-attach-point="radPast3Months" type="radio" name="optradio" value="Past 3 months" checked="checked">Past 3 months
+              </label>
+          </div>
+
+      </div>
+
+  </div>
+    <div class="row m-0 mb-10px">
+        <label>Time range</label>
+        <div class="w-100"><hr></div>
+        <div class="col-sm-12 p-0">
+
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input data-dojo-attach-point="radAllTime" type="radio" name="opttimeradio" checked>All
+                </label>
+            </div>
+
+
+        </div>
+        <div class="col-sm-12 p-0">
+
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input data-dojo-attach-point="radMorningTime" type="radio" name="opttimeradio" value="Morning">Morning
+                </label>
+            </div>
+
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input data-dojo-attach-point="radSchoolTime" type="radio" name="opttimeradio" value="SchoolHours">School Hours
+                </label>
+            </div>
+
+
+
+        </div>
+        <div class="col-sm-12 p-0">
+
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input data-dojo-attach-point="radEveningTime" type="radio" name="opttimeradio" value="Evening">Evening
+                </label>
+            </div>
+
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input data-dojo-attach-point="radNightTime" type="radio" name="opttimeradio" value="LateNight">Late Night
+                </label>
+            </div>
+
+
+
+        </div>
+        </div>
+    <div class="row m-0 mb-10px incidentTypeSec ">
+        <label>Incident Type</label>
+        <div class="w-100"><hr></div>
+        <div class="col-sm-12 p-0">
+
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input data-dojo-attach-point="SelectAllChk" type="checkbox" name="chkIncidentType" value="All" checked="checked"> Select all
+                </label>
+            </div>
+
+        </div>
+        <div class="col-sm-12 p-0">
+
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input class="chk" type="checkbox" name="chkIncidentType" value="Fire" checked="checked"> Fire
+                </label>
+            </div>
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input class="chk" type="checkbox" name="chkIncidentType" value="Traffic" checked="checked">Traffic
+                </label>
+            </div>
+
+        </div>
+        <div class="col-sm-12 p-0">
+
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input class="chk" type="checkbox" name="chkIncidentType" value="Theft" checked="checked"> Theft
+                </label>
+            </div>
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input class="chk" type="checkbox" name="chkIncidentType" value="kidnapping" checked="checked">kidnapping
+                </label>
+            </div>
+
+        </div>
+        <div class="col-sm-12 p-0">
+
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input class="chk" type="checkbox" name="chkIncidentType" value="Murder" checked="checked"> Murder
+                </label>
+            </div>
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input class="chk" type="checkbox" name="chkIncidentType" value="Asssault" checked="checked">Asssault
+                </label>
+            </div>
+
+        </div>
+        <div class="col-sm-12 p-0">
+
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input class="chk" type="checkbox" name="chkIncidentType" value="Robbery" checked="checked"> Robbery
+                </label>
+            </div>
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input class="chk" type="checkbox" name="chkIncidentType" value="Burglary" checked="checked">Burglary
+                </label>
+            </div>
+
+        </div>
+        <div class="col-sm-12 p-0">
+
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input class="chk" type="checkbox" name="chkIncidentType" value="Money Laundering" checked="checked">Money Laundering
+                </label>
+            </div>
+            <div class="col-sm-6">
+                <label class="radio-inline">
+                    <input class="chk" type="checkbox" name="chkIncidentType" value="Drugs" checked="checked"> Drugs
+                </label>
+            </div>
+
+        </div>
+    </div>
+        <div class="form-group" style="text-align:right">
+            <button data-dojo-attach-point="search" data-dojo-type="dijit/form/Button" type="button" data-dojo-attach-event="onclick:_btnSearchClick" class="btn btn-success">
+                ${_i18n.SearchButtonLabel}
+            </button>
+            <button data-dojo-attach-point="clear" data-dojo-attach-event="onclick:_btnClearClick" data-dojo-type="dijit/form/Button" type="button" class="btn btn-warning">
+                ${_i18n.ClearButtonLabel}
+            </button>
+        </div>
+
+    </div>

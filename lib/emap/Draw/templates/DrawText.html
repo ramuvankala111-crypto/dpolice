@@ -1,0 +1,106 @@
+﻿<div class="panel panel-success panel-fixed" style="width:400px;top:-1000px;z-index:999999;right:400px;display:none;height:350px" data-dojo-attach-point="pnlComments">
+    <div class="popupheader">
+        <div class="gridHeaderRow" style="height:30px;background-color:green;padding-top:6px;color:white;padding-left:6px;">
+            ${nls.AddNotesLabel}
+            <img src="~/../images/close-button.png" class="imgClosebutton" border="0" style="position: absolute;right: -12px;top: -14px;" data-dojo-attach-event="onclick:_btnCloseCommentsClick" />
+        </div>
+    </div>
+    <div style="padding:10px;text-align:left;background-color:white;" class="panel-body">      
+            <div >
+                ${nls.textboxHeading}:
+            </div>
+            <div>
+                <textarea data-dojo-attach-point="txtNotes" class="form-control" ></textarea>
+            </div>       
+            <div>
+                ${nls.FontLabel}:
+            </div>
+            <div style="padding:0px">
+                <div class="col-md-5" style="padding:0px;">
+                    <div style="width:100%">
+                        <select data-dojo-attach-point="draw_fontname" class="form-control">
+                            <option>Verdana</option>
+                            <option>Times New Roman</option>
+                            <option>Arial</option>
+                            <option>Arial Black</option>
+                            <option>Arial Narrow</option>
+                            <option>Bookman Old Style</option>
+                            <option>Book Antiqua</option>
+                        </select>
+                    </div>
+
+                </div>
+                <div class="col-md-3" style="padding-left:5px;padding-right:5px">
+                    <div style="width:100%">
+                        <select data-dojo-attach-point="draw_fontsize" class="form-control">
+                            <option value="8pt">8</option>
+                            <option value="9pt">9</option>
+                            <option value="10pt">10</option>
+                            <option value="11pt">11</option>
+                            <option value="12pt">12</option>
+                            <option value="14pt">14</option>
+                            <option value="16pt">16</option>
+                            <option value="18pt">18</option>
+                            <option value="20pt">20</option>
+                            <option value="22pt">22</option>
+                            <option value="24pt">24</option>
+                            <option value="26pt">26</option>
+                            <option value="28pt">28</option>
+                            <option value="36pt">36</option>
+                            <option value="48pt">48</option>
+                            <option value="72pt">72</option>
+
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4" style="padding:0px;">
+                    <div style="width:100%">
+                        <select data-dojo-attach-point="draw_fontstyle" class="form-control">
+                            <option>
+                                STYLE_ITALIC
+                            </option>
+                            <option>
+                                STYLE_NORMAL
+                            </option>
+                            <option>
+                                STYLE_OBLIQUE
+                            </option>
+                            <option>
+                                VARIANT_NORMAL
+                            </option>
+                            <option>
+                                VARIANT_SMALLCAPS
+                            </option>
+                            <option>
+                                WEIGHT_BOLD
+                            </option>
+                            <option>
+                                WEIGHT_BOLDER
+                            </option>
+                            <option>
+                                WEIGHT_LIGHTER
+                            </option>
+                            <option>WEIGHT_NORMAL</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+    
+            <div>
+                ${nls.ColorLabel}:
+            </div>
+            <div style="width:100%">
+
+                <div data-dojo-attach-point="draw_colorpicker" data-dojo-type="dojox/widget/ColorPicker"></div>
+            </div>       
+        <div style="text-align:right">
+        
+            <div style="padding-top:5px;padding-bottom:5px;">
+                <input type="button" value="Add Notes" class="btn btn-success"
+                       data-dojo-attach-point="btnAddNotes" data-dojo-attach-event="onclick:addNotestoGraphics" />
+            </div>
+        </div>
+
+    </div>
+</div>

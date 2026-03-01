@@ -1,0 +1,22 @@
+﻿{
+  "GMV": {
+    "nested": "nested success-french",
+     "title": "APP TITLE-JS-TEXT-french",
+    "input_as_obj": {
+        "value": "input_as_obj value success",
+        "title": "input_as_obj title success"
+                    },
+    "greeting": "optgroup success",
+    "option": "option success-1",
+    "ruby_image": {
+                  "src": "ruby_round.gif",
+                  "alt": "a round ruby",
+                  "title": "A Round Ruby"
+                }
+  },
+  "basic": "basic success",
+  "with_title": {
+    "text": "with_title text success",
+    "title": "with_title title success"
+  }
+}

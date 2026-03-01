@@ -1,0 +1,27 @@
+﻿<div>
+    <div class="form-group searchInput">
+        <label class="col-sm-5 nopadd"> ${_i18n.zone}:</label>
+        <div class="select-style col-sm-7 nopadd">
+            <select name="MapService" data-dojo-attach-point="selectMapServ" style="width: 100%;" data-dojo-attach-event="onchange:loadAbudhabiSectors"
+                    class="form-control">
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group searchInput">
+        <label class="col-sm-5 nopadd"> ${_i18n.sector}:</label>
+        <div class="select-style col-sm-7 nopadd">
+            <select name="Layer" data-dojo-attach-point="selectLayer" style="width: 100%;" class="form-control" data-dojo-attach-event="onchange:zoomToSector">
+                <option value=" "></option>
+            </select>
+        </div>
+    </div>
+    <div class="col-sm-12 text-center">
+        <button class="searchBtn" type="button" data-dojo-attach-event="onclick:clearGraphics" style="text-align:center;font-size:11px;">
+            ${_i18n.ClearLabel}
+        </button>
+
+    </div>
+</div>
+
+

@@ -1,0 +1,11 @@
+﻿body {
+}
+/*.hoverWidgetDialog hr {
+margin:0px;
+padding:0px;
+}*/
+
+.esriLegendServiceLabel
+{
+    display:none;
+}

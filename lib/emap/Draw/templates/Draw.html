@@ -1,0 +1,41 @@
+
+<div class="emap_DrawDijit">
+    <div class="formContainer">
+        <div class="form-group">
+            <div class="col-sm-2 nopadding"  style="text-align:center">
+                <span class="ci icon-point" data-dojo-attach-event="onClick:drawPoint" data-dojo-attach-point="imgPoint" title="Point"></span>
+                <br/>
+                <label>Point</label>
+            </div>
+            <div class="col-sm-2 nopadding"  style="text-align:center">
+                <span class="ci icon-line-dots" data-dojo-attach-event="onClick:drawFreehandLine" data-dojo-attach-point="imgLine" title="Line"></span>
+                <br>
+                <label>Line</label>
+            </div>
+            <div class="col-sm-3 nopadding"  style="text-align:center">
+
+                <span class="ci icon-poly-line" data-dojo-attach-event="onClick:drawPolyLine" data-dojo-attach-point="imgPolyline" title="Polyline"></span>
+                <br>
+                <label>Polyline</label>
+            </div>
+            <div class="col-sm-3 nopadding"  style="text-align:center">
+
+                <span class="ci icon-Plygon" data-dojo-attach-event="onClick:drawPolygon" data-dojo-attach-point="imgPolygon" title="Polygon"></span>
+                <br>
+                <label>Polygon</label>
+            </div>
+            <div class="col-sm-2 nopadding"  style="text-align:center">
+                <span class="ci text-A" data-dojo-attach-event="onClick:drawText" data-dojo-attach-point="imgText" title="Text">A</span>
+                <br>
+                <label>Text</label>
+            </div>
+
+         
+        </div>
+    </div>
+    <div class="form-group" style="text-align:right">
+        <button class="btn btn-warning" data-dojo-attach-event="onClick:clearGraphics" >${_i18n.ClearAllLabel}&nbsp;&nbsp;</button>
+    </div>
+    <div data-dojo-attach-point="resultsNodeParent"></div>
+</div>
+

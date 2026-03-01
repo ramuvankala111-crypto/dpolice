@@ -1,0 +1,35 @@
+﻿
+.navigation
+{
+    height:347px!important;
+    top:137px;
+}
+.widget-controller
+{
+    top:110px;
+}
+
+.widget-fluid .ui-accordion .ui-accordion-content, #default .ui-accordion .ui-accordion-content{
+
+    max-height: 305px;
+}
+
+#search .ui-accordion .ui-accordion-content{
+
+     max-height:269px;  
+}
+
+#maps .ui-accordion .ui-accordion-content{
+
+    max-height:197px;
+}
+
+
+#legend .ui-accordion .ui-accordion-content{
+
+    max-height:306px;
+}
+#utility_loadmap{
+
+    border-radius: 0px 0px 9px 0px;
+}

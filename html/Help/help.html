@@ -1,0 +1,592 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>MAP VIEWER AND FACILITIES FINDER - HELP</title>
+<link rel="stylesheet" type="text/css" href="css/style.css">
+<link rel="stylesheet" href="css/treeView.css">
+<!--<script src="http://code.jquery.com/jquery-1.7.2.min.js" type="text/javascript" > </script>-->
+    <script src="../../lib/jquery/jquery-1.10.1.min.js"></script>
+<script type="text/javascript">
+
+function sticky_relocate() {
+    var window_top = $(window).scrollTop();
+    var div_top = $('#stick_content').offset().top;
+    if (window_top > div_top) {
+        $('#lft_content').addClass('stick');
+    } else {
+        $('#lft_content').removeClass('stick');
+    }
+}
+
+$(function () {
+    $(window).scroll(sticky_relocate);
+    sticky_relocate();
+});
+
+		$( document ).ready( function( ) {
+				$( '.tree li' ).each( function() {
+						if( $( this ).children( 'ul' ).length > 0 ) {
+								$( this ).addClass( 'parent' );     
+						}
+				});
+				
+				$( '.tree li.parent > a' ).click( function( ) {
+						$( this ).parent().toggleClass( 'active' );
+						$( this ).parent().children( 'ul' ).slideToggle( 'fast' );
+				});
+				
+				
+		});
+        
+	</script>
+
+</head>
+
+<body>
+
+<div id="top_bar">
+	<div class="ADFCA_logo"></div>
+    <h2>ADFCA GIS Portal</h2>
+</div>
+<div class="title">
+	<h3>Map Viewer Helper</h3>
+</div>
+
+    
+<div class="container">
+	
+    <div id="stick_content"></div>
+    <div id="lft_content">
+
+    	<h3>Content</h3>
+        <div class="tree">
+        <ul>
+        
+            <li class="docc"><a href="#about">About Map Viewer and Facilities Finder</a></li>
+			<li><a href="#navigation">Navigation Tools</a>
+               	<ul>
+                   	<li><a href="#zoom-in">Zoom In</a></li>
+                     <li><a href="#zoom-out">Zoom Out</a></li>
+                     <li><a href="#previous-extent">Previous Extent</a></li>
+                     <li><a href="#next-extent">Next Extent</a></li>
+                     <li><a href="#full-extent">Full Extent</a></li>
+                     <li><a href="#pan">Pan</a></li>
+                     <li><a href="#identify">Identify</a></li>
+                     <li><a href="#map-toggle">Map toggle</a></li>
+                </ul>                
+            </li> 
+            
+            <li><a href="#layers">Layers</a>
+				<ul>
+					<li><a href="#add_map">Add map Service</a></li>
+				</ul>
+		    </li>
+            
+            <li><a href="#maptools">Map Tools</a>
+				<ul>
+					<li><a href="#measurement">Measurement</a></li>
+                    <li><a href="#gotopoint">Go to point</a></li>
+                    <li><a href="#redlining">Redlining</a></li>
+				</ul>
+		    </li>
+            
+            <li><a href="#search">Search</a>
+				<ul>
+					<li><a href="#spatial">Spatial Search</a></li>
+					<li><a href="#advanced">Advanced Search</a></li>
+				</ul>
+		    </li>
+            
+            <li><a href="#map_sharing">Map Sharing</a>
+				<ul>
+					<li><a href="#export_map">Export Map</a></li>
+					<li><a href="#email_map">Email Map</a></li>
+                    <li><a href="#save_map">Save Map</a></li>
+					<li><a href="#load_map">Load Map</a></li>
+				</ul>
+		    </li>
+            
+            <li class="docc"><a href="#legend">Legend</a></li>
+            <li class="docc"><a href="#map_overview">Map Overview</a></li>
+            
+            <li><a href="#facilities">Facilities Finder</a>
+            	<ul>
+                	<li><a href="#search_adfca">Search for ADFCA Facility</a></li>
+                    <li><a href="#search_facilities">Search for Facility near your Community</a></li>
+                </ul>	
+            </li>
+            
+            <li class="docc"><a href="#scale">Scale</a></li>
+            <li class="docc"><a href="#long">Long(X) Lat(Y)</a></li>
+            
+          </ul>  <!--Ul Ends--> 
+       </div>
+    </div><!--Left Content--> 
+
+ <div class="rht_content">
+    
+        <div class="iframe_top">
+			<h1 id="about">About Map Viewer and Facilities Finder</h1>
+   			 <div></div>
+		</div>
+
+<p>The application provides a set of GIS based tools for navigating and interacting with spatial data and maps such as map panning, identifying, overview, measurement, redlining etc."MapViewer and Facilities Finder" can be accessed by public user as well as ADFCA internal user from the portal Page.</p>
+
+<p>In addition to the above features, this application includes tools that help ADFCA members and public user to easily locate ADFCA's facilities and services on an interactive map.</p>
+
+<h4 style="text-decoration:underline;">Steps to access the application "Map Viewer and Facilities Finder:</h4>
+
+<p>
+Step 1:Open the browser in Internet Explorer (10 and above) or Chrome or FireFox.<br /><br />
+Step 2: Provide the URL for Portal of GIS foundation applications. <a href="https://smartgeoapps.com/arcgis" target="_blank" style="color:blue; text-decoration:underline;">Ex: https://smartgeoapps.com/arcgis.</a><br /><br />
+Step 3: Once the portal is launched, click on the "Map Viewer and Facilities Finder" application icon to open the application. (Application will be opened in the separate browser)<br /><br />
+
+<img src="images/img1.jpg" />
+        
+        <h1 id="navigation">Navigation Tools for Map Viewer</h1>
+        
+        <h4 id="zoom-in">Zoom In</h4>
+        
+        <p>A Closer view of the Map is displayed for the area of interest selected by drawing a rectangle on the Map.</p>
+        
+        <p><b>For Zoom In tool usage:</b></p>
+        
+        <ol>
+        	<li>Change the demonstrated area of the map on the screen, so that the area you are interested to see much details of is visible on 			screen.</li>
+            <li>Click the <img src="images/image003.png"> Zoom In tool (first icon on the Navigation tools from the left).</li>
+            <li>Move your mouse to the area you wish to zoom, then click and drag with the left mouse button pressed down to draw a box on the area to be magnified, release the button when you are fine with the selected area.</li>
+            <li>A box will be drawn with a red border to outline the area that will be magnified and then the zoom in will take place, and the selected area will be displayed with more details.</li>
+            <li>The Zoom In tool will remain selected, enabling you to repeat the action till you get the results you desire.</li>
+            <li>To magnify the currently displayed map, while maintaining the current map centralization on the screen, double-click anywhere on the map /Repeat the selection criteria. Click on any other tool to terminate attention from the existing tool.</li>
+            <li>Zoom in can be done upto <img src="images/image004.png"> </li>
+        </ol>
+        
+        <img src="images/zoom-in.jpg">
+        
+       <h4 id="zoom-out">Zoom Out</h4> 
+       
+       <p>More area/sections on the map can be viewed for the area of interest selected by drawing a rectangle on the Map.</p>
+        
+        <p><b>For Zoom Out tool usage:</b></p>
+        
+         <ol>
+        	<li> Adjust the displayed area of the map on the screen, so that the area you are interested to see less details of is visible on screen. You may wish to resume the steps of the previous procedure, since we already have a zoomed in area.</li>
+            <li> Click the<img src="images/image006.png">   Zoom Out tool (second icon from the left on the Navigation tools).</li>
+            <li> Move your mouse to the area you wish to zoom out, then click and drag with the left mouse button pressed down to draw a box on the area affected by your action, release the button when you are happy with the selected area.</li>
+            <li>A box will be drawn with a red border to indicate the area that will be magnified and then zoom out will take place, and the selected area will be displayed with less details.</li>
+            <li>The Zoom Out tool will remain selected, enabling you to repeat the action till you get the results you desire.</li>
+            <li>To reduce the scale the currently displayed map, while maintaining the current map centralization on the screen, double-click anywhere on the map /Repeat the selection criteria</li>
+            <li> Zoom Out can be done upto <img src="images/image007.png"></li>
+        </ol>
+        
+        <img src="images/image008.png">
+        
+        <h4 id="previous-extent"> Previous Extent</h4> 
+       
+       <p>Previous Extent <img src="images/image009.png">enables you to move back to the previous view while navigating the map.</p>
+       <p>To use this tool, it is required that at least one navigation interaction took place on the map within the existing work session. Otherwise, the tool will be deactivated.</p>
+       
+       <ol>
+        	<li> From any view of the map, click the <img src="images/image009.png">   Previous Extent tool on the Navigation toolbar</li>
+            <li> The content of the screen changes to display the previous extent of the map,You can keep clicking on the Previous Extent tool as many as you wish to move backward through the map views.</li>
+            <li>You can move forward from a previous to a next one by clicking the <img src="images/image010.png"> Next Extent tool</li>
+        </ol>
+        
+        <h4 id="next-extent">Next Extent</h4> 
+       
+       <p>Next Extent <img src="images/image010.png">  will be required if you have already used previous extent tool <img src="images/image009.png"></p>
+       
+       <ol>
+        	<li>  The <img src="images/image010.png">  Next Extent tool enables you to move forward to the view you have left by clicking the <img src="images/image009.png">  previous extent tool.</li>
+            <li> From any view of the map, click the Next Extent <img src="images/image010.png">,The content of the screen changes to display the next extent, previously displayed, of the map.</li>
+            <li>You can keep clicking on the <img src="images/image010.png"> Next Extent tool as many as you wish to move backward through the map views.</li>
+        </ol>
+        
+        <h4 id="full-extent"> Full Extent</h4> 
+       
+       <p>Full Extent tool <img src="images/image011.png"> enables you to view the full extent of the map. In other words, you get to see the map centrally positioned on screen with its full range, or scale <img src="images/image012.png"></p>
+       
+       <p>To return from any view to the full-range centered view of the map:</p>
+       
+       <ol>
+        	<li> Make sure that the map is displayed with any scale other than the "Full Extent", for example, make a zoom in, zoom out, or pan the map around.</li>
+            <li>    Click the <img src="images/image011.png">  Full Extent tool from the Navigation tool &The content of the screen changes to display the full extent of the map.From there you can start working with the map with a clean slate, knowing that you will always have the ability to return to your starting point.</li>
+        </ol>
+        
+        <h4 id="pan">   Pan</h4> 
+       
+       <p>Pan <img src="images/image013.png"> tool enables you to navigate your way through the map. By using Pan, you keep the same level of details but change the centrally displayed area on the screen.For usage of Pan:</p>
+       
+       <ol>
+        	<li> Click the Pan tool <img src="images/image013.png">& hold with the left mouse button then drag in the direction you desire, the mouse pointer changes to a hand icon.</li>
+            <li> You can drag to the right, left, up, down or diagonally; the map moves with the 4 headed arrow.</li>
+            <li>   Release the button when you achieve the results you wish or if you ran out of space on screen.</li>
+            <li>   You can repeat the steps above as many as you wish to achieve the result you desire.</li>
+        </ol>
+        
+        <h4 id="identify"> Identify</h4> 
+       
+       <p>Identify tool <img src="images/image014.png">  enables you to retrieve specific information about any point on the map.</p>
+       
+       <p>To identify features at any point:</p>
+       
+       <ol>
+        	<li>   In the Identify toolbar, click the <img src="images/image014.png"> Identify & point on the location whose feature information you want to retrieve.</li>       </ol>
+            
+            <img src="images/image015.png">
+            
+        <h4 id="map-toggle">Map toggle </h4> 
+        
+        <p>Toggle maptool enables you to switch between Basemap and Satellite Map. When the default Basemap is in display, the Satellite Map icon <img src="images/image016.png">appears in the navigation tools. When the Satellite map is in display, the Basemap icon<img src="images/image017.png">appears instead. Click the Satellite Map icon <img src="images/image016.png"> and will be as below.</p> 
+        
+        <img src="images/image018.png" width="700"> 
+        
+        <p>Base Map tool <img src="images/image017.png"> enables you to switch for Base map from Satellite Map. Click the Basemap icon <img src="images/image017.png"> and will be shown as below.</p> 
+        
+        <img src="images/image020.png" width="700">
+        
+        
+        <!--********* Layers **************-->   
+        
+         <h1 id="layers">Layers</h1>
+         
+         <p>Layers menu consists of Add Map Service and TOC options. Application will provide various search options to search on pre-configured layers displayed in TOCand displays the results. With "Add Map Service" users can add additional map services in the system and to display in TOC.In TOC, user can expand and collapse the layers of the map services displayed. User can also turn on and turn off the required layers so that user can control those layers display on the map.</p>  
+         
+         <div>
+         	<img src="images/image021.png" style="float:left">
+            <img src="images/image022.png" style="float:left">
+            <img src="images/image023.png" style="float:left">
+         </div>
+         
+         <div class="clear"></div>
+         
+         <h3 id="add_map">Add Map Service</h3> 
+         
+         <p>Add Map Service allows user to add the ADFCA/ADSDI map services from the existing registered servers or service using valid URL to the map.Adding Map Services from "From Server" is the default option.</p> 
+         
+         <div>
+         	<img src="images/image024.png" style="float:left">
+         	<img src="images/image025.png" style="float:left">
+         <div>
+         <div class="clear"></div>
+         
+         <p>
+         	Step 1: Click on the Add Map service button available from Layers menu.<br>
+            
+            <img src="images/image026.png" class="img"><br>
+            
+			Step 2: Select Type of Service as "From Server"<br>
+			Step 3: Select Server Ex: ADFCA<br>
+            
+            <img src="images/image027.png" class="img"><br>
+            Step 4: Expand the Public folder and select the required map service.<br>
+            <img src="images/image028.png" class="img"><br>
+            
+            Step 5: Click on the Add Service button to add the selected map service successfully onto the map. If user clicks 'Cancel' button the Add Map service window will be closed and no map service will getadded under TOC as well as no map service will be displayed on the map.
+         </p>
+         
+         <img src="images/image029.png">
+         <img src="images/image030.png" width="700">
+         
+         <h3 id="add_secure">Add Secure Map Service</h3>
+         
+         <p>With this Add Map Service option, User can add secure map services also. Before clicking the List Secure Services option, user should select the server. Once user selects the Server and clicks the List Secure Services option, a Sign in popup window will be displayed. User will have to provide the valid credentials of the corresponding secure map services and clicks OK button, the secure map service would be displayed in the Secured folder. User can perform various search operations on this secure map service and also the added secure map service will be displayed under the TOC also.</p>
+         
+         <p>
+Step 1: Click on the Add Map service button available from Layers menu.<br>
+
+<img src="images/image026.png" width="700"><br>
+
+Step 2: Select Type of Service as "From Server"<br>
+Step 3: Select Server Ex: ADFCA<br>
+
+<img src="images/image027.png"><br>
+Step 4: Click on the List Secure Services and provide valid credentials of the secure map service. Once user clicks the OK button the login window closed and the respective map service will be displayed in Secured folder.<br>
+
+<div>
+	<img src="images/image031.png" style="float:left">
+	<img src="images/image032.png" style="float:left">
+</div>
+
+<div class="clear"></div>
+
+Step 5: Expand the Secured folder and click on the required map service from the list. And now, click on the Add Service button to add the selected map service successfully onto the map. If user clicks 'Cancel' button the Add Map service window will be closed and no map service will be added under TOC as well as no map service will be displayed on the map.<br>
+
+<img src="images/image029.png">
+<img src="images/image033.png" width="700">
+         </p>
+         
+         <h3 id="remove_map">Remove Map Service</h3>
+         
+         <p>Application will provide a "Remove Map Service" option to remove the map services added through Add Map Service option and non-mandate Map services. With this remove map service option user can not remove the mandatory map services.</p>
+         
+         <div>
+         	<img src="images/image034.png" style="float:left">
+            <img src="images/image035.png" style="float:left">
+         </div>
+         <div class="clear"></div>
+         
+         <p><b>Steps to be followed to remove to remove the non-mandatory map services.</b></p>
+         
+         <p>
+Step 1: Select Layers menu and right click on for the non-mandatory map services. Options like Remove Map Service, Move Up, Move Down and Transparency would be displayed.<br>
+<img src="images/image035.png"><br>
+Step 2: Click on the Remove Map Service option. The selected map service will be removed from the TOC list and would disappear on the map also.<br>
+<img src="images/image036.png"><br>
+Step 3: The same procedure would be applied for the Move Up and Move down functionalities and as well as for Transparency option also. With Move Up and Move down options, user can move the required map service up and down so that order of display on the map would be changed accordingly. Transparency will be used to make transparent the symbology applied in the map service and can make map symbology visibly disappear on the map.
+         </p>
+         
+         <!--*********** Map tool *************-->
+         
+         <h1 id="maptools">Map tools</h1>
+         
+         <p>Map tools menu is provided with the basic GIS tools such as Measurement tool, Go To Point tool and Redlining tool.</p>
+         
+         <img src="images/image037.png">
+         
+         <h3 id="measurement">Measurement</h3>
+         
+         <p>
+         	Measurement enables you to get different measurement information about coordinates, distances, and areas of any place on the map.?<br>
+
+To get the coordinates of a point on the map, userwill have to select this option <img src="images/image038.png"> and point an area on the map bysingle click on the required area. (You would see <img src="images/image039.png"> ), User would be able to see the Coordinates (Longitude,Latitude) as below. Clear button will be used to clear the graphics drawn on the map as well as to clear the results displayed below the Measurement Result.<br>
+
+<img src="images/image040.png"><br>
+
+
+To measure the distance among the lines drawn on the map, user will have to select this <img src="images/image041.png">, user would be able to find the total distance oflines drawn on the map in the selected UOM.Click the exact location you need for Start point and then draw the lines for the measurement (in Meters or KM etc) and double click the area again for the end point.You can get the measurement as shown. Clear button will be used to clear the graphics drawn on the map as well as to clear the results displayed below the Measurement Result.<br>
+
+<img src="images/image042.png" style="width:700px;"><br>
+
+
+To measure an area of the polygon drawn on the map, user will have to select this <img src="images/image043.png">,user would be able to find the area ofpolygon drawn on the map in the selected UOM.Click the exact location you need for Start point and then draw an area for the measurement (in Sq Meters,SqKMetc) and double click the area again for the end point .You can get the measurement as shown. Clear button will be used to clear the graphics drawn on the map as well as to clear the results displayed below the Measurement Result.
+         </p>
+         
+         <img src="images/image044.png" style="width:700px;">
+         
+         <h3 id="gotopoint">  Goto point</h3>
+         
+         <p>Go to Point allows the user to navigate to a specific point on the map by proving either both latitude and longitude values or X and Y in Meters. This tool has provided with two options Degrees and Meters to navigate to specific point.</p>
+         
+         <img src="images/image045.png">
+         
+         <img src="images/image046.png">
+         
+         <h3 id="redlining">Redlining</h3>
+         
+         <p>Redlining tool allows the user to mark on the map by performing the following operations. All the redlining graphics can be exported and can be printed through the Export map tool.</p>
+         
+         <ul>
+         	<li>Drawing a Point<img src="images/image047.png"></li>
+            <li> Drawing a Free hand Line<img src="images/image048.png"></li>
+            <li>  Drawing a PolyLine<img src="images/image049.png"></li>
+            <li>Drawing a Polygon<img src="images/image050.png"></li>
+            <li>Writing a text on the map<img src="images/image051.png"></li>
+            <li>Clearing the drawn redlines on the map<img src="images/image052.png"></li>
+         </ul>
+         
+         <h3 id="point"> Point</h3>
+         <p>A Point <img src="images/image047.png"> option will be used to draw a point in the required zone on the map. On clicking this <img src="images/image047.png"> point icon and brings the cursor onto the map, a proper tooltip <img src="images/image053.png"> will be enabled to convey the user how to use this point option.</p>
+         
+         <img src="images/image054.png">
+        
+        <h3 id="freehand">Freehand Line</h3>
+        <p>A Freehand Line <img src="images/image048.png"> option will be used to draw free hand sketch on the map.On clicking this freehand line icon <img src="images/image048.png"> and brings the cursor onto the map, a proper tooltip <img src="images/image055.png"> will be enabled to convey the user how to use this freehand line option.</p>
+        
+        <img src="images/image056.png">
+        
+        <h3 id="polyline">PolyLine</h3>
+        <p>A PolyLine option <img src="images/image049.png"> will be used to draw a polyline on the map.On clicking this polyline icon <img src="images/image049.png"> and brings the cursor onto the map, a proper tooltip <img src="images/image057.png"> will be enabled to convey the user how to use this Polyline option.</p>
+        
+        <img src="images/image058.png" style="width:700px;">>
+        
+        <h3 id="polygon">Polygon</h3>
+        <p>A Polygon <img src="images/image050.png"> option will be used to draw a polygon on the map. On clicking this Polygon icon <img src="images/image050.png"> and brings the cursor onto the map, a proper tooltip <img src="images/image057.png"> will be enabled to convey the user how to use this polygon option.</p>
+        
+        <h3 id="text">Text</h3>
+        <p>A Text <img src="images/image051.png"> option will be used to display the text on the map. On clicking this Text icon <img src="images/image051.png"> and brings the cursor onto the map, a proper tooltip <img src="images/image059.png"> will be enabled to convey the user how to use this text option.</p>
+        
+        <div>
+        <img src="images/image060.png" style="width:500px">
+        <img src="images/image061.png">
+        </div>
+        
+        <p>Redlining tool also provides such options specific to graphics drawn on the map as "move", "Add text" and "Delete". With these options user can perform operations on individual graphic only and he cannot perform on group of graphics drawn. "Clear All" option will be provided with Redlining tool to clear all <img src="images/image052.png">  the graphics drawn on the map at a time.</p>
+        
+        <!--******** Search ************-->
+        
+        <h1 id="search">Search</h1>
+        <p>Map Viewer and Facility Finder application is provided with various search options such as Spatial Search and Advanced Search.</p>
+        
+        <h3 id="spatial">   Spatial Search</h3>
+        <img src="images/image062.png">
+        <p>Application provides a spatial search tool to query and display the search results based on the Display by Field in a user defined geographical area. User shall be able to do spatial search by choosing various Geometry options like By Point, By Polygon, Polyline by Buffer, Point by Buffer and Polygon by Buffer.</p>
+        
+        <img src="images/image063.png">
+        
+        <p><b>Steps to be followed to do spatial search using various geometry options:</b></p>
+        
+        <p>
+        Step 1: Select the required Map service from 'Select Map Service" dropdown. Ex: ADFCA Facilities
+
+Step 2: Select the required Layer from "Select Layer" dropdown. Ex: Clinics
+
+Step 3: Select the required field from "Display by Field" dropdown. Ex: Contact Name
+
+Step 4: Select the required Geometry from the Choose Geometry options. A relevant tooltip would be displayed to convey the user how to use the geometry selected. For the buffer associated options, specify required buffer zone. Ex: by Polygon
+
+Step 5: Draw the graphic on the map and once the mouse cursor is relieved, appropriate Search results would be displayed and highlighted on the map to a possible extent of zoom.
+        </p>
+        
+        <p>Identify and Zoom options shall be provided for each record in the search results window. Once user clicks the Identify icon <img src="images/image064.png"> tool will zoom to the maximum extent and display the details in the Information window. If the results are not found as per the selections made, "No Information Available" message window shall be displayed to convey the message to the user.
+
+Reset and Clear option are provided in the Spatial Search tool. Reset option <img src="images/image065.png">  will be used to clear the selections made by the user and whereas the <img src="images/image066.png"> option shall be used to clear the graphics drawn by the user on the map and also Search Results window will be closed automatically if user clicks the clear button.
+
+If user wants to export the search results to excel, click on the Export to Excel icon <img src="images/image067.png"> available at right top side of the search results window.</p>
+
+	<img src="images/image068.png" style="width:700px;"><br>
+    <img src="images/image069.png" style="width:700px;">
+
+	<h3 id="advanced">Advanced Search</h3>
+    <img src="images/image070.png">
+    <p>Advanced Search enables the user to create required query in the query builder box using available logical operators.Once the user executes his query, the search results will be displayed and highlighted on the map. User can erase the existing query and can add the multiple queries in query builder.</p>
+    
+    <img src="images/image071.png">
+    <img src="images/image072.png">
+    
+    <p><strong>Steps to be followed to do Advanced search using query builder:</strong></p>
+    
+    <p>
+    	Step 1: Select the required Map service from 'Select Map Service" dropdown. Ex: ADFCA Facilities
+
+Step 2: Select the required Layer from "Select Layer" dropdown. Ex: Clinics
+
+Step 3: Select the required field from "Display by Field" dropdown. Ex: Contact Name
+
+Step 4: Choose the option either "Add Value" or "Select Value"to provide the search criteria.
+
+Ex: Select Value à Ahmed Al Ketbi
+
+Step 5: Select either "And" or "Or" to add multiple queries in the query builder box. Ex: OR
+
+Step 6: Click on the Search button to execute the query created and to display the result. As per the search criteria provided, the search results would be displayed and highlighted on the map to a possible extent of zoom.
+    </p>
+    
+    <p>Identify and Zoom options shall be provided for each record in the search results window. Once user clicks the Identify icon <img src="images/image064.png"> tool will zoom to the maximum extent and display the details in the Information window. If the results are not found as per the selections made, "No Information Available" message window shall be displayed to convey the message to the user.
+
+If user wants to export the search results to excel, click on the Export to Excel icon <img src="images/image067.png"> available at right top side of the search results window.
+
+Clear option is provided in the Advanced Search tool and it is used to clear the selections made by the user as well as to close the search results window automatically if user clicks the clear button.</p>
+
+<img src="images/image073.png">
+<img src="images/image074.png"><br>
+<img src="images/image075.png" style="width:700px;">
+
+		
+        <!--*********** Map Sharing *********-->
+        
+        <h1 id="map_sharing">Map Sharing</h1>
+        <img src="images/image076.png">
+        <p>Map Viewer and Facilities Finder application is provided with Map Sharing menu on the left pan of the application. Map sharing menu consists various tools such as Export Map, eMail map, Save map and Load map which are used to share the maps in different approaches.</p>
+        
+        <h3 id="export_map">  Export Map</h3>
+        <p>This tool enables the user to export the current visible map as a standard image such as JPEG/GIF in different print layouts like A3 Landscape etc.</p>
+        
+        <p><strong>Steps to be followed to export the map using Export Map tool:</strong></p>
+        
+        <p>Step 1: Enter the appropriate title for the map Ex: ADFCA Map
+
+Step 2: Select the required file format from "Format" dropdown. Ex: GIF
+
+Step 3: Select the required print Layoutfrom "Layout" dropdown. Ex: Contact Name
+
+Step 4: Click on the Export <img src="images/image077.png"> button. The map with the provided map title would be exported to the user selected file format.
+
+Step 5: Click on the generated file name to open the exported map in the selected file format.</p>
+<p>Clear option <img src="images/image078.png"> is provided to erase already exported maps as well as to clear the selections made by the user.</p>
+        
+        <h3 id="email_map">  Email Map</h3>
+        <p>Email map tool enables the user to email the current visible map as a standard image such as JPEG. This tool also sends the map settings text file as an attachment with pre-defined steps mentioned in the body of the mail to load the map settings.</p>
+        
+        <img src="images/image081.png">
+        <img src="images/image082.png">
+        <img src="images/image083.png">
+        
+        <h3 id="save_map">Save Map</h3>
+        <p>"Save Map" tool allows the user to save the existing Map settings in a text file to a desired location on the local machine.</p>
+        
+        <h3 id="load_map"> Load Map</h3>
+        <p>Load Map tool enables the user to load the Map settings and displays the map as per Map settings.
+To load the map, there should be a saved map settings file in the user local system and if the user selects load tool, a browse file should be opened. From the file browse window, user will have to select the map settings file and click ok button. The map would be loaded and displayed according to the map settings file.</p>
+
+<img src="images/image084.png" style="width:700px;">
+
+			<!--********** LEGEND *************-->
+            
+            <h1 id="legend">  Legend</h1>
+        	<p>A legend is simply a graphical representation of the icons used in map services to represent the layers display on the map.Different pictorial representations will be mentioned as below for better understanding of the facility/area/center etc. Whenever User adds map service through the Add Map Service, the legend will be updated automatically and displays legend for the newly added map service also. In the same way, whenever the user removes the map services from the TOC the legend will be updated automatically.</p>
+            
+            <img src="images/image085.png">
+            
+            <h1 id="map_overview">Map Overview</h1>
+            <p>Application is provided with Map Overview tool with two options Show Map Overview <img src="images/image086.png">  and Hide Map Overview <img src="images/image087.png"> which are at the bottom corner of the application. This will be used to show the high level representation when user does Zoom Out /Zoom in.</p>
+            
+            <p>Click Hide map Overview <img src="images/image087.png">  to Hide the Map Overview and will be back to Normal view</p>
+            
+            <img src="images/image088.png" style="width:700px;">
+            
+            <h1 id="facilities">Facilities Finder</h1>
+            <p>Facilities Finder is provided with two search options to find ADFCA facilities and to display them on the map. One is Simple search "Search for ADFCA facility" and another one is advanced search namely "Search for Facility near your community".</p>
+            
+            <h3 id="search_adfca"> Search for ADFCA Facility</h3>
+            <p>Search for ADFCA facility is provided at the top right. If the user provides any facility name or other details related to facilities map service and clicks search icon the list of search results would be displayed. These facilities displayed on the map are highlighted and the map also is zoomed to the possible extent to display these facilities in a closer view.Identify and Zoom actions are provided against each facility record to zoom and to view the details in the Info window.This search edit field allows wild card search.<br>
+            
+            If user wants to export the search results to excel, click on the Export to Excel icon available <img src="images/image067.png"> at right top side of the search results window.</p>
+            
+            <img src="images/image089.png" style="width:700px;">
+            
+            <h3 id="search_facilities">Search for Facility near your Community</h3>
+            <p>Search for Facility near your Community helps the user to search for the facility from the center of selected boundary and displays the search results in the order of nearest distances. These facilities displayed on the map are highlighted and the map also is zoomed to the possible extent to display these facilities in a closer view. Identify and Zoom actions are provided against each facility record to zoom and to view the details in the Info window.</p>
+            
+            <p><strong>Steps to be followed to do search in Advanced Facility Finder: (Search for Facility near your Community)</strong></p>
+            
+            <p>Step 1: Select the required Region from "Region" dropdown. Ex: Abu Dhabi
+
+Step 2: Select the required District from "District" dropdown. Ex: Al Faya
+
+Step 3: Select the required Community from "Community" dropdown. Ex: Al Faya North
+
+Step 4: Select the required Facility Type from "Facility Type" dropdown. Ex: Clinics (No need to select the facility services and those are displayed only for information view purpose only).
+
+Step 5: Click on Find Facilities button to display the search results. The related facilities would be displayed in the search results window from the order of nearest distance in KMs.
+
+Step 6: If user wants to export the search results to excel, click on the Export to Excel icon <img src="images/image067.png"> available at right top side of the search results window. As per the search criteria provided, the search results would be displayed and highlighted on the map to a possible extent of zoom.</p>
+
+<img src="images/image090.png" style="width:700px;">
+
+			<!--******** Scale *****-->
+            
+            <h1 id="scale">Scale</h1>
+            <p>Scale will be at Bottom Left corner and will be varyingfor each Zoom In /Zoom Out or any change of location.</p>
+
+			<img src="images/image091.png">
+<p>The Scale varies between <img src="images/image004.png"> and <img src="images/image007.png"></p>
+
+			<!--******** Long(X) Lat(Y) *****-->
+            
+            <h1 id="long">Long(X) Lat(Y)</h1>
+            <p>The coordinates Long(X) Lat(Y) at the Bottom Map Viewer user interface are automatically updated with the coordinates of the current location of the mouse cursor. In other words, if user knows the coordinates of a location and he wants to see it on the map, you can use these coordinates for accurate search.</p>
+        <img src="images/image092.png">
+
+             </div></div>
+        
+    </div><!--Right Content -->
+    
+    
+    <div class="clear"></div>
+</div><!--container-->
+
+
+</body>
+</html>

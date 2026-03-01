@@ -1,0 +1,17 @@
+﻿OBJECTID,ID,Descreption,Car_Number,Juridiction,Send_Location,Status
+8,DPC009,null,1008,null,null,Running
+5,DPC006,null,1005,Al Quoz,Al Quoz,Running
+6,DPC007,null,1006,Al Quoz,Al Quoz,Running
+9,DPC010,null,1009,Al Quoz,Al Quoz,Running
+1,DPC002,null,1001,Al Safa,Al Safa,Running
+2,DPC003,null,1002,Al Safa,Al Safa,Running
+3,DPC004,null,1003,Al Safa,Al Safa,Running
+7,DPC008,null,1007,Al Safa,Al Safa,Running
+10,DPC010,null,1009,Al Quoz,Al Quoz,Maintainance
+11,DPC010,null,1009,Al Quoz,Al Quoz,Maintainance
+12,DPC010,null,1009,Al Quoz,Al Quoz,Maintainance
+13,DPC010,null,1009,Al Quoz,Al Quoz,Stopped
+14,DPC010,null,1009,Al Quoz,Al Quoz,Stopped
+15,DPC010,null,1009,Al Quoz,Al Quoz,Stopped
+16,DPC010,null,1009,Al Quoz,Al Quoz,Stopped
+4,DPC005,null,1004,Al Quoz,Al Quoz,Running

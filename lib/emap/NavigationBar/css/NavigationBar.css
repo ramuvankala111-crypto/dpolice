@@ -1,0 +1,372 @@
+﻿.esriPopup .title {
+    color: white;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+
+
+.esriPopup .loading {
+    height: 20px;
+    width: 20px;
+    margin: 0px;
+    background-image: url('../images/loading.gif');
+    background-size: 20px 20px;
+}
+
+.esriPopup .maximize.titleButton {
+    display: none;
+}
+
+.light.esriPopup .next.titleButton, .dark.esriPopup .next.titleButton {
+    right: 50px;
+}
+
+.esriPopupWrapper .modernGrey {
+    -webkit-box-shadow: 1px 1px 3px #dbdbdb;
+    box-shadow: 1px 1px 3px #dbdbdb;
+    -webkit-border-radius: 2px;
+    border-radius: 2px;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.esriPopupWrapper {
+    font-size: 12px;
+    -webkit-border-radius: 5px;
+}
+
+    .esriPopupWrapper .contentPane table.attrTable tr:nth-child(2n) {
+        background-color: rgb(238, 238, 238);
+    }
+
+    .esriPopupWrapper .contentPane table.attrTable tr {
+        vertical-align: top;
+        border-bottom: 1px solid rgb(221, 221, 221);
+    }
+
+.esriPopup .contentPane table.attrTable td.attrName {
+    color: #333333;
+    font-weight: bold;
+}
+
+.esriPopup .actionsPane .actionList {
+    display: block;
+}
+
+.drag-me:nth-child(1) {
+    top: 40%;
+    left: 40%;
+}
+
+
+.drag-me:hover {
+    cursor: -webkit-grab;
+    cursor: -moz-grab;
+}
+
+.drag-me:active {
+    cursor: -webkit-grabbing;
+    cursor: -moz-grabbing;
+    z-index: 2;
+}
+
+/*.scalebar_bottom-left {
+    left: 25px;
+    bottom: 15%;
+}*/
+
+@media (max-device-width: 1024px) {
+
+    .drag-me:active {
+        background: white;
+    }
+}
+
+.esriPopup .actionsPane {
+    padding: 7px 10px 7px 10px !important;
+}
+
+.esriPopup .contentPane table.attrTable td:first-child {
+    width: 50% !important;
+}
+
+.esriPopup {
+    font-family: inherit !important;
+}
+
+.esriViewPopup .mainSection .attrTable td {
+    padding-left: 15px !important;
+    word-break: break-word;
+}
+
+.esriPopup .contentPane {
+    padding: 0px !important;
+}
+
+.esriPopup .header {
+    height: 25px;
+    /*color: #fff;*/
+    line-height: 25px;
+    padding-left: 14px;
+    margin-top: 2px;
+    margin-bottom: 8px;
+        background: lightsalmon;
+}
+
+.esriViewPopup .hzLine {
+    display: none;
+}
+
+.esriPopup .titlePane {
+    color: white;
+    padding-left: 11px !important;
+    line-height: 25px !important;
+    background:#008755
+}
+.navToolbox
+{
+    /*border-radius:10px;
+    border:1px solid white;*/
+    /*opacity:.1;*/
+}    
+
+.navToolbox span {
+position: relative;
+display: inline-block;
+background: rgb(224,243,250); /* Old browsers */
+/* IE9 SVG, needs conditional override of 'filter' to 'none' */
+background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2UwZjNmYSIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iI2Q4ZjBmYyIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjUxJSIgc3RvcC1jb2xvcj0iI2I4ZTJmNiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNiNmRmZmQiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+background: -moz-linear-gradient(top,  rgba(224,243,250,1) 0%, rgba(216,240,252,1) 50%, rgba(184,226,246,1) 51%, rgba(182,223,253,1) 100%); /* FF3.6+ */
+background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(224,243,250,1)), color-stop(50%,rgba(216,240,252,1)), color-stop(51%,rgba(184,226,246,1)), color-stop(100%,rgba(182,223,253,1))); /* Chrome,Safari4+ */
+background: -webkit-linear-gradient(top,  rgba(224,243,250,1) 0%,rgba(216,240,252,1) 50%,rgba(184,226,246,1) 51%,rgba(182,223,253,1) 100%); /* Chrome10+,Safari5.1+ */
+background: -o-linear-gradient(top,  rgba(224,243,250,1) 0%,rgba(216,240,252,1) 50%,rgba(184,226,246,1) 51%,rgba(182,223,253,1) 100%); /* Opera 11.10+ */
+background: -ms-linear-gradient(top,  rgba(224,243,250,1) 0%,rgba(216,240,252,1) 50%,rgba(184,226,246,1) 51%,rgba(182,223,253,1) 100%); /* IE10+ */
+background: linear-gradient(to bottom,  rgba(224,243,250,1) 0%,rgba(216,240,252,1) 50%,rgba(184,226,246,1) 51%,rgba(182,223,253,1) 100%); /* W3C */
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#e0f3fa', endColorstr='#b6dffd',GradientType=0 ); /* IE6-8 */
+
+border-radius: 50%;
+
+box-shadow: 0 2px 6px rgba(0,0,0,0.3),0 4px 15px -5px rgba(0,0,0,0.0);
+border: 1px solid #54BBF0;
+width:40px; height:40px;
+}
+
+.navToolbox span{ cursor:pointer;}
+
+
+
+.navToolbox .span-zoomin {
+position: absolute;
+top: -24px;
+left: 10px;
+}
+.navToolbox span a{display:block;}
+
+.navToolbox .span-zoomout {
+position: absolute;
+top: -13px;
+left: 58px;
+}
+
+.navToolbox .span-previouszoom {
+position: absolute;
+top: -13px;
+left: 106px;
+}
+
+.navToolbox .span-nextzoom {
+position: absolute;
+top: -13px;
+left: 154px;
+}
+
+.navToolbox .span-fullextent {
+position: absolute;
+top: -14px;
+left: 202px;
+}
+
+.navToolbox .span-pan {
+position: absolute;
+top: -13px;
+left: 250px;
+}
+
+.navToolbox .span-identify {
+position: absolute;
+top: -13px;
+left: 299px;}
+
+.navToolbox .span-basemap {
+position: absolute;
+top: -23px;
+left: 346px;
+}
+
+
+
+/* Pop */
+@-webkit-keyframes hvr-pop {
+  50% {
+    -webkit-transform: scale(1.2);
+    transform: scale(1.2);
+  }
+}
+
+@keyframes hvr-pop {
+  50% {
+    -webkit-transform: scale(1.2);
+    transform: scale(1.2);
+  }
+}
+
+.hvr-pop {
+  display: inline-block;
+  vertical-align: middle;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -moz-osx-font-smoothing: grayscale;
+}
+.hvr-pop:hover, .hvr-pop:focus, .hvr-pop:active {
+  -webkit-animation-name: hvr-pop;
+  animation-name: hvr-pop;
+  -webkit-animation-duration: 0.4s;
+  animation-duration: 0.4s;
+  -webkit-animation-timing-function: linear;
+  animation-timing-function: linear;
+  -webkit-animation-iteration-count: 1;
+  animation-iteration-count: 1;
+}
+
+
+
+
+/* Pulse Grow */
+@-webkit-keyframes hvr-pulse-grow {
+  to {
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+  }
+}
+
+@keyframes hvr-pulse-grow {
+  to {
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+  }
+}
+
+.hvr-pulse-grow {
+  display: inline-block;
+  vertical-align: middle;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -moz-osx-font-smoothing: grayscale;
+}
+.hvr-pulse-grow:hover, .hvr-pulse-grow:focus, .hvr-pulse-grow:active {
+  -webkit-animation-name: hvr-pulse-grow;
+  animation-name: hvr-pulse-grow;
+  -webkit-animation-duration: 0.3s;
+  animation-duration: 0.3s;
+  -webkit-animation-timing-function: linear;
+  animation-timing-function: linear;
+  -webkit-animation-iteration-count: infinite;
+  animation-iteration-count: infinite;
+  -webkit-animation-direction: alternate;
+  animation-direction: alternate;
+}
+
+ 
+#NavToolbar .panel-body {
+
+    overflow:inherit;
+}
+.navToolbox td
+{
+    /*background-color:#2A97CE!important;*/
+        border:0px solid ;
+        border-right: 1px solid #C8C8C8;padding-right: 5px;
+padding-left: 5px;
+      
+  
+}
+.navToolbox td img
+{
+   cursor:pointer;padding: 11px;
+}
+.zoomIn
+{
+  
+	background: url('../images/map-tools-sprite.png') no-repeat 7px 6px;
+	width: 36px;
+height: 36px;
+}
+.Zoomout {
+	background: url('../images/map-tools-sprite.png') no-repeat -29px 6px;
+	width: 36px;
+height: 36px;
+}
+
+.fullextent {
+	background: url('../images/map-tools-sprite.png') no-repeat -67px 6px;
+width: 36px;
+height: 36px;
+}
+.pan {
+	/*background: url('../images/map-tools-sprite.png') no-repeat -112px 0;*/
+    background:url('../images/hand.png') no-repeat center;
+	width: 36px;
+height: 36px;
+
+}
+.previouszoom {
+	background: url('../images/map-tools-sprite.png') no-repeat -139px 7px;
+	width: 36px;
+height: 36px;
+}
+.nextzoom {
+	background: url('../images/map-tools-sprite.png') no-repeat -177px 6px;
+	width: 36px;
+height: 36px;
+}
+.identify {
+	background: url('../images/map-tools-sprite.png') no-repeat -217px 6px;
+	width: 36px;
+height: 36px;
+}
+.basemap {
+	/*background: url('../images/map-tools-sprite.png') no-repeat -265px 0;
+	width: 35px;
+	height: 23px;*/
+    background:url('../images/Satillite.png') no-repeat center ;
+  width: 36px;
+height: 36px;
+    
+}
+.satellitemap
+{
+    background: url('../images/map-tools-sprite.png') no-repeat -265px 0 ;
+   width: 36px;
+height: 36px;
+position:absolute;
+top:6px;
+}
+.esriPopup .titleButton.close {
+    right: -12px;
+    background:url("../images/close-button.png");
+    width: 29px;
+    height: 29px;
+    position:absolute;
+    top:-10px;
+}
+.close
+{
+    opacity:1;
+}

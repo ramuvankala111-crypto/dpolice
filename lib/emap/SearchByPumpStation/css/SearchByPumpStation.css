@@ -1,0 +1,148 @@
+﻿
+ .polyIcon {
+    background-image: url(../images/toolbar_icons.png);
+    background-position: -68px 0;
+    width: 16px;
+    height: 16px;
+}
+
+ .pointIcon {
+    background-image: url(../images/toolbar_icons.png);
+    background-position: 0px 0;
+    width: 16px;
+    height: 16px;
+    text-align:center;
+    vertical-align:middle;
+}
+
+ .circleDrawIcon {
+    background-image: url(../images/toolbar_icons.png);
+    background-position: -390px 0;
+    width: 16px;
+    height: 16px;
+}
+
+
+/*.bufferPoint {
+
+    background-image: url(../images/toolbar_icons.png);
+    background-position: -475px 0;
+    width: 16px;
+    height: 16px;
+}*/
+
+.bufferPolyPoint {
+
+    background-image: url(../images/toolbar_icons.png);
+    background-position: -495px 0;
+    width: 16px;
+    height: 16px;
+}
+
+ .lineIcon {
+    background-image: url(../images/line.png);
+    background-position: center;
+    width: 16px;
+    height: 16px;
+}
+
+ .freehandDrawIcon {
+    background-image: url(../images/toolbar_icons.png);
+    background-position: -102px 0;
+    width: 16px;
+    height: 16px;
+}
+ .freehandPolygonIcon
+{
+    
+         background-image: url(../images/freehandpolygon.png);
+         background-position:center;
+    
+    width: 16px;
+    height: 16px;
+}
+ .polylineDrawIcon {
+     background-image: url(../images/toolbar_icons.png);
+    background-position: -34px 0;
+    width: 16px;
+    height: 16px;
+}
+
+
+ .clearIcon {
+    background-image: url(../images/clear.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+ .multipointIcon {
+    background-image: url(../images/multipoint.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+ .arrowIcon {
+    background-image: url(../images/arrow.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+ .triangleIcon {
+    background-image: url(../images/triangle.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+ .rectIcon {
+    background-image: url(../images/rectangle.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+
+ .ellipseIcon {
+    background-image: url(../images/ellipse.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+ .TextIcon {
+    background-image: url(../images/text.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+
+
+ .formContainer {
+    /*border: 1px solid #bbb;*/
+    margin-bottom: -1px;
+    width: 100%;
+}
+
+ .buttonActionBar {
+    /*background-color: #F2F2F2;
+    border: 1px solid #CDCDCD;*/
+    padding: 3px 0px 2px 0px;
+    text-align: right;
+    width: 100%;
+}
+
+ .dgrid-no-data,
+.dgrid-loading {
+    color: #aaa;
+    font-size: 3em;
+    padding: 3em;
+    text-align: center;
+}
+.dgrid-cell
+{
+    border:1px solid #ddd!important;
+    border-top-style:none!important;
+}
+.dgrid-row .dgrid-row-odd {
+    background:red;
+}
+ .dgrid-selected {
+    background: #999; /* Make selected rows be gray */
+}

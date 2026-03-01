@@ -1,0 +1,36 @@
+﻿<div class="panel panel-success panel-fixed"
+     data-dojo-attach-point="pnlSearchResults"
+     style="width:100%;bottom:20px; z-index:999999">
+    <div class="popupheader">
+        <div class="gridHeaderRow" data-dojo-attach-point="SearchResultsWindowHeader">
+            ${nls.searchResultsTitle}  
+           
+            <img src="img/close-button.png" class="imgClosebutton" data-dojo-attach-event="onclick:_btnCloseAdvancedSearchResultsClick" />
+            <span class="pull-right clickable" style="vertical-align:middle; "
+                  data-dojo-attach-point="SearchResultsWindowIcon"
+                  data-dojo-attach-event="onclick:_SearchResultsWindowIconClick">
+               
+                <img src="img/arrow_down.png" id="imgarrowdown" style="top:1px;right:14px;position:absolute" />
+            </span>
+        </div>
+    </div>
+    <div class="panel-body"
+         data-dojo-attach-point="pnlSearchResultsBody" style="text-align:left">
+        <div class="form-group" style="padding:0px;">
+            <table style="width:100%" border="0">
+                <tr>
+                    <td style="text-align:left">
+                        <label data-dojo-attach-point="totSelFeatCnt"></label>
+                    </td>
+                    <td style="text-align:right">
+                        <a href="#" data-dojo-attach-event="onclick:downloadResults" class="popup-btn-top"><img src="img/excel.png" />&nbsp;${nls.ExportToExcel}</a>
+                    </td>
+            </table>
+
+           
+        </div>
+
+        <div data-dojo-attach-point="AdvSearchGridDiv"
+             style="height:220px;width:100%"></div>
+    </div>
+</div>

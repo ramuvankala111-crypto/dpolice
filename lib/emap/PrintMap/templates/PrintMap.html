@@ -1,0 +1,52 @@
+<div style="z-index:99999">
+    <div class="emap_PrintDijit">
+        <div>          
+            <div class="form-group">
+                <div>${_i18n.TitleLabel}:</div>
+                <div>                   
+                    <input type="text" data-dojo-props="required:true" class="form-control" data-dojo-attach-point="title" value="printmap" />
+                </div>
+            </div>
+            <div class="form-group">
+                <div>${_i18n.FormatLabel}:</div>
+                <div>
+                 
+                    <select data-dojo-attach-point="format" class="form-control">
+                        <!--<option value="PDF">PDF</option>-->
+                        <option value="GIF">GIF</option>
+                        <option value="JPG">JPG</option>
+                        <option value="PNG8">PNG8</option>
+                        <option value="PNG32">PNG32</option>
+                       
+                    </select>
+
+                </div>
+            </div>
+            <div class="form-group">
+                <div>
+                    ${_i18n.LayoutLabel}:
+                </div>
+                <div>
+                   
+                    <select data-dojo-attach-point="layout" class="form-control">                      
+
+                    </select>
+                </div>
+            </div>
+            <div class="form-group" style="text-align:right">
+                <button class="btn btn-success" data-dojo-props="busyLabel:'printing'" data-dojo-attach-event="onClick:print" data-dojo-attach-point="printButtonDijit">${_i18n.ExportLabel}</button>
+                <button class="btn btn-warning" data-dojo-attach-point="clearActionBarNode"
+                        data-dojo-attach-event="onClick:clearResults">
+                    ${_i18n.ClearLabel}
+                </button>
+
+            </div>
+        </div>
+        <div class="form-group">
+            <div data-dojo-attach-point="printResultsNode" class="resultsContainer">
+            </div>
+        </div>
+
+        <!--</div>-->
+    </div>
+</div>

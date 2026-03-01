@@ -1,0 +1,139 @@
+﻿<div>
+  
+    <style>
+        .MapServicesDialogClass {
+            z-index: 100 !important;
+        }
+
+        .esriSignInDialog {
+            z-index: 1100 !important;
+        }
+
+        .add-mapservice-btn {
+            margin-left: 6px;
+            height: 26px;
+            line-height: 5px;
+        }
+    </style>
+    
+    <input type="button" value="${_i18n.AddMapServiceLabel}" data-dojo-attach-point="btnAddnewService" class="btn btn-success add-mapservice-btn hide"
+           data-dojo-attach-event="onclick:btnClick_displayMapServicesDialog" />
+
+    <div class="modal" role="dialog" data-dojo-attach-point="AddMapServiceDialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header popupheader">
+
+                    <button type="button" class="close" data-dojo-attach-event="onclick:btnClick_CloseMapServicesDialog"
+                            aria-hidden="true">
+                        <i class=" fa fa-times"></i>
+                    </button>
+                    <h4 class="modal-title" style="color:white"><i class="fa fa-plus-circle"></i> <strong>${_i18n.AddMapServiceLabel}</strong>  </h4>
+
+
+                </div>
+                <div class="modal-body" style="height:400px;display:table;padding:0px;width:100%">
+
+                    <table cellpadding="0" cellspacing="0" style="width:100%" border="0">
+                        <tr>
+                            <td class="h6" style="width:25%"><strong>${_i18n.TypeofServiceLabel}:&nbsp;</strong></td>
+                            <td>
+                                <input type="radio" name="service" checked value="Server" data-dojo-attach-point="ANS_radServer" data-dojo-attach-event="onchange:ServerUIOptions_OnChange">&nbsp;${_i18n.FromServerLabel}&nbsp;&nbsp;&nbsp;
+                                <input type="radio" name="service" value="URL" data-dojo-attach-point="ANS_radURL" data-dojo-attach-event="onchange:ServerUIOptions_OnChange">&nbsp;${_i18n.FromURLLabel}
+                            </td>
+                        </tr>
+                    </table>
+
+                    <table cellpadding="0" cellspacing="0" data-dojo-attach-point="ANS_tblservices" style="width:100%;display:none" border="0">
+                        <tr>
+                            <td style="width:25%">${_i18n.SelectServerLabel}:</td>
+                            <td style ="width:75%">
+                                <select class="form-control input-sm" style="width:120px;display:inline" data-dojo-attach-point="ANS_selectServer"
+                                        data-dojo-attach-event="onchange:selectServerChange_displayServerMapServicesList"></select>
+                                <button type="button" class="btn btn-warning hide" data-dojo-attach-point="btnShowSecureServices"
+                                        data-dojo-attach-event="onclick:btnShowSecureServicesClick" >
+                                    ${_i18n.ListSecureServicesLabel}
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width:25%"></td>
+                            <td>
+                                <div data-dojo-attach-point='ANS_Treeview' style="background: #FFF;
+                                                    overflow: auto;
+                                                    width: 350px;
+                                                    height: 250px">
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <table data-dojo-attach-point="ANS_tblURL" border="0" style="width:100%">
+                        <tr>
+                            <td style="width:25%">${_i18n.EnterURLLabel}:</td>
+                            <td>
+                                <input type="text" data-dojo-attach-point="ANS_txtURL"
+                                       class="form-control input-sm" />
+                            </td>
+                        </tr>
+
+                    </table>
+                    <table class="add-mapservice-btn-table">
+                        <tr>
+                            <td style="width: 143px"></td>
+                            <td>
+                                <input type="button" value="${_i18n.addServiceLabel}" data-dojo-attach-point="ANS_btnAddNewService" class="btn btn-success"
+                                       data-dojo-attach-event="onclick:btnClickAddNewServiceToMap" />
+                                <button type="button" class="btn btn-warning" data-dojo-attach-event="onclick:btnClick_CloseMapServicesDialog">${_i18n.CancelLabel}</button>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" data-dojo-attach-point="loginWindow" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" style="width: 300px; padding: 50px;">
+            <div class="modal-content">
+                <div class="modal-header popupheader">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class=" fa fa-times"></i></button>
+                    <h4 class="modal-title" style="color:white"><i class="fa fa-plus-circle"></i> <strong>Login</strong>  </h4>
+                </div>
+                <div class="modal-body" style="height:200px;display:table">
+                    <table data-dojo-attach-point="ANS_tblLogin" border="0" style="width:100%">
+                        <tr>
+                            <td style="width:25%">User Name:</td>
+                            <td><input type="text" value="user1" data-dojo-attach-point="txtURLLoginUSER" class="form-control input-sm" /></td>
+                        </tr>
+                        <tr>
+                            <td style="width:25%">Password:</td>
+                            <td><input type="password" value="user1" data-dojo-attach-point="txtURLLoginPWD" class="form-control input-sm" /></td>
+                        </tr>
+                    </table>
+                    <table style="width:100%">
+                        <tr>
+                            <td style="text-align:center">
+                                <input type="button" value="Login"
+                                       data-dojo-attach-point="btnURLLogin" data-dojo-attach-event="onclick:btnURLLoginClick"
+                                       class="btn btn-success btnlogin" />
+                                <input type="button" value="Cancel"
+                                       data-dojo-attach-point="btnURLLoginCancel" data-dismiss="modal" class="btn btn-warning" />
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <span class="text-danger">The Map Service requries authentication, Please provide login credentials.</span>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+</div>

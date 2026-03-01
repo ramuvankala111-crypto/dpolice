@@ -1,0 +1,17 @@
+﻿
+<div class="body" data-dojo-attach-point="pnlSearch">
+    <div class="arrow"></div>
+    <div class="row">       
+         
+         
+        <div class="search-bar">
+            <!--<span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>-->
+            <input type="text" name="search" placeholder="${_i18n.placeholderLabel}" class="form-control" style="height:34px" data-dojo-attach-point="txtSearchTextBox" />
+
+            <button class="search-btn" type="button" data-dojo-attach-event="onclick:_btnSearchClick" title="Search"><i class="glyphicon glyphicon-search"></i></button>
+        </div>    
+    </div>
+    <div data-dojo-attach-point="resultsNodeParent"></div>
+</div>
+
+

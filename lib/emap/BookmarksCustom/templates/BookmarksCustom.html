@@ -1,0 +1,40 @@
+﻿<div>
+    <!-- Modal -->
+    <div class="modal fade" id="bookmark-window" role="dialog">
+        <div class="modal-dialog modal-sm">
+
+            <!-- Book Mark Modal Window content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <!--<button type="button" class="close" data-dismiss="modal">&times;</button>-->
+                    <h4 class="modal-title">Bookmark</h4>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="form-group">
+                            <label for="usr">Name:</label>
+                            <input type="text" class="form-control" data-dojo-attach-point="usr" placeholder="Enter bookmark name">
+                        </div>
+                        <div class="form-group">
+                            <label for="desc">Description:</label>
+                            <input type="textarea" class="form-control" data-dojo-attach-point="desc" placeholder="Enter description">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer text-center">
+                    <button type="button" class="btn btn-success" data-dismiss="modal" data-dojo-attach-event="onclick:_addBookmark">Add</button> <button type="button" class="btn btn-warning" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="variable bookmark-slider">
+        <div>
+
+            <img src="~/../images/add-bookmark.png" class="add-bookmark" data-toggle="modal" data-target="#bookmark-window">
+        </div>
+
+    </div>
+
+
+</div>

@@ -1,0 +1,358 @@
+﻿<!DOCTYPE html>
+<html lang="">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Police Dashboard</title>
+    <link href="//fonts.googleapis.com/css?family=Orbitron|Raleway" rel="stylesheet">
+    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" integrity="sha384-1q8mTJOASx8j1Au+a5WDVnPi2lkFfwwEAa8hDDdjZlpLegxhjVME1fgjWPGmkzs7" crossorigin="anonymous">
+
+    <link href="dashboard/css/police_styles.css" rel="stylesheet" />
+    <script asyn src="//livegap.com/charts/js/webfont.js">
+    </script>
+    <script src="//livegap.com/charts/js/Chart.min.js"></script>
+
+    <script>
+function DrawTheChart(ChartData,ChartOptions,ChartId,ChartType){
+eval('var myLine = new Chart(document.getElementById(ChartId).getContext("2d")).'+ChartType+'(ChartData,ChartOptions);document.getElementById(ChartId).getContext("2d").stroke();')
+}
+    </script>
+
+
+</head>
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-4"><img src="dashboard/images/logo3.png" style="height:60px" class="img-responsive"></div>
+                    <div class="col-md-8"><h2>Command Control Dashboard </h2></div>
+                </div>
+            </div>
+        </header>
+        <div class="police_dash">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-3 vehicleMonitoring" style="cursor:pointer">
+                        <section class="block">
+                            <article class="monitor">
+                                <h3>Live Vehicle Monitoring</h3>
+                                <section class="map">
+                                    <img src="images/map2.jpg" class="img-responsive" style="width:100%;height:200px;">
+                                </section>
+                            </article>
+                            <article class="status">
+                                <h3>Live Vehicle Status</h3>
+                                <section class="data">
+                                    <div class="infogram-embed" data-id="339eab99-9b85-4c6a-a357-6d51ebac8e15" data-type="interactive" data-title=""></div>
+
+                                    <canvas id="chart-01" width="250" height="250" style="background-color:rgba(16,51,128,1);border-radius:0px;padding-left:0px;padding-right:0px;padding-top:0px;padding-bottom:0px"></canvas>
+                                    <script>
+                                        function MoreChartOptions() { } var ChartData = [{
+                                            value: 3,
+                                            color: parent.gradientColor, gradientColors: ["rgba(85,113,192,1) 1%", "rgba(85,113,192,1) 85%", "rgba(85,113,192,1) 85%", "rgba(85,113,192,1) 90%", "rgba(85,113,192,1) 100%", ], title: 'Stopped Vehicles'
+                                        }, { value: 5, color: parent.gradientColor, gradientColors: ["rgba(212,124,58,1) 1%", "rgba(212,124,58,1) 85%", "rgba(212,124,58,1) 85%", "rgba(212,124,58,1) 90%", "rgba(212,124,58,1) 100%", ], title: 'Maintenance Vehicles' },
+                                        { value: 9, color: parent.gradientColor, gradientColors: ["rgba(239,191,45,1) 1%", "rgba(239,191,45,1) 85%", "rgba(239,191,45,1) 85%", "rgba(239,191,45,1) 90%", "rgba(239,191,45,1) 100%", ], title: 'Running Vehicles' }, ]; ChartOptions = { decimalSeparator: ".", thousandSeparator: ",", spaceLeft: 12, spaceRight: 12, spaceTop: 12, spaceBottom: 12, scaleLabel: "<%=value+''%>", yAxisMinimumInterval: 1, scaleShowLabels: true, scaleShowLine: true, scaleLineStyle: "solid", scaleLineWidth: 1, scaleLineColor: "rgba(0,0,0,0.6)", scaleOverlay: false, scaleOverride: false, scaleSteps: 10, scaleStepWidth: 10, scaleStartValue: 0, inGraphDataShow: true, inGraphDataTmpl: '<%=v2%>', inGraphDataFontFamily: "'Open Sans'", inGraphDataFontStyle: "normal bold", inGraphDataFontColor: "rgba(255,255,255,1.00)", inGraphDataFontSize: 12, inGraphDataPaddingX: 0, inGraphDataPaddingY: -5, inGraphDataAlign: "center", inGraphDataVAlign: "top", inGraphDataXPosition: 2, inGraphDataYPosition: 3, inGraphDataAnglePosition: 2, inGraphDataRadiusPosition: 2, inGraphDataRotate: 0, inGraphDataPaddingAngle: 0, inGraphDataPaddingRadius: 0, inGraphDataBorders: false, inGraphDataBordersXSpace: 1, inGraphDataBordersYSpace: 1, inGraphDataBordersWidth: 1, inGraphDataBordersStyle: "solid", inGraphDataBordersColor: "rgba(0,0,0,1)", legend: true, maxLegendCols: 1, legendBlockSize: 15, legendFillColor: 'rgba(255,255,255,0.00)', legendColorIndicatorStrokeWidth: 1, legendPosX: -2, legendPosY: 4, legendXPadding: 0, legendYPadding: 0, legendBorders: false, legendBordersWidth: 1, legendBordersStyle: "solid", legendBordersColors: "rgba(102,102,102,1)", legendBordersSpaceBefore: 5, legendBordersSpaceLeft: 5, legendBordersSpaceRight: 5, legendBordersSpaceAfter: 5, legendSpaceBeforeText: 5, legendSpaceLeftText: 5, legendSpaceRightText: 5, legendSpaceAfterText: 5, legendSpaceBetweenBoxAndText: 5, legendSpaceBetweenTextHorizontal: 5, legendSpaceBetweenTextVertical: 5, legendFontFamily: "'Verdana'", legendFontStyle: "normal normal", legendFontColor: "rgba(245,242,244,0.88)", legendFontSize: 12, showYAxisMin: false, rotateLabels: "smart", xAxisBottom: true, yAxisLeft: true, yAxisRight: false, graphTitleSpaceBefore: 5, graphTitleSpaceAfter: 5, graphTitleBorders: false, graphTitleBordersXSpace: 1, graphTitleBordersYSpace: 1, graphTitleBordersWidth: 1, graphTitleBordersStyle: "solid", graphTitleBordersColor: "rgba(0,0,0,1)", graphTitle: "", graphTitleFontFamily: "'Open Sans'", graphTitleFontStyle: "normal normal", graphTitleFontColor: "rgba(52,152,219,1)", graphTitleFontSize: 26, graphSubTitleSpaceBefore: 5, graphSubTitleSpaceAfter: 5, graphSubTitleBorders: false, graphSubTitleBordersXSpace: 1, graphSubTitleBordersYSpace: 1, graphSubTitleBordersWidth: 1, graphSubTitleBordersStyle: "solid", graphSubTitleBordersColor: "rgba(0,0,0,1)", graphSubTitle: "", graphSubTitleFontFamily: "'Open Sans'", graphSubTitleFontStyle: "normal normal", graphSubTitleFontColor: "rgba(102,102,102,1)", graphSubTitleFontSize: 16, scaleFontFamily: "'Open Sans'", scaleFontStyle: "normal normal", scaleFontColor: "rgba(0,0,0,1)", scaleFontSize: 12, pointLabelFontFamily: "'Open Sans'", pointLabelFontStyle: "normal normal", pointLabelFontColor: "rgba(102,102,102,1)", pointLabelFontSize: 12, angleShowLineOut: true, angleLineStyle: "solid", angleLineWidth: 1, angleLineColor: "rgba(0,0,0,0.1)", percentageInnerCutout: 50, scaleShowGridLines: true, scaleGridLineStyle: "solid", scaleGridLineWidth: 1, scaleGridLineColor: "rgba(0,0,0,0.1)", scaleXGridLinesStep: 1, scaleYGridLinesStep: 3, segmentShowStroke: true, segmentStrokeStyle: "solid", segmentStrokeWidth: 2, segmentStrokeColor: "rgba(255,255,255,1.00)", datasetStroke: true, datasetFill: true, datasetStrokeStyle: "solid", datasetStrokeWidth: 2, bezierCurve: true, bezierCurveTension: 0.4, pointDotStrokeStyle: "solid", pointDotStrokeWidth: 1, pointDotRadius: 3, pointDot: true, scaleTickSizeBottom: 5, scaleTickSizeTop: 5, scaleTickSizeLeft: 5, scaleTickSizeRight: 5, graphMin: 0, barShowStroke: false, barBorderRadius: 0, barStrokeStyle: "solid", barStrokeWidth: 1, barValueSpacing: 20, barDatasetSpacing: 0, scaleShowLabelBackdrop: true, scaleBackdropColor: 'rgba(255,255,255,0.75)', scaleBackdropPaddingX: 2, scaleBackdropPaddingY: 2, animation: true, onAnimationComplete: function () { MoreChartOptions() } };
+                                        DrawTheChart(ChartData, ChartOptions, "chart-01", "Pie");</script>                         
+                                    <div class="clearfix"></div>
+                                </section>
+                            </article>
+                            <div class="clearfix"></div>
+                        </section>
+                    </div>
+                    <div class="col-md-3 incidentMonitoring" style="cursor:pointer">
+                        <section class="block">
+                            <article class="monitor">
+                                <h3 style="">Live Incident Monitoring</h3>
+                                <section class="map">
+                                    <img src="images/map1.jpg" class="img-responsive" style="width:100%;height:200px">
+                                </section>
+                            </article>
+
+                            <article class="status">
+                                <h3>Live Incidents Status</h3>
+                                <section class="data">
+                                    <canvas id="chart-02" width="250" height="250" style="background-color:rgba(16,51,128,1);border-radius:0px;padding-left:0px;padding-right:0px;padding-top:0px;padding-bottom:0px"></canvas>
+                                    <script>
+                                        function MoreChartOptions() { } var ChartData = [{
+                                            value: 21,
+                                            color: parent.gradientColor, gradientColors: ["rgba(85,113,192,1) 1%", "rgba(85,113,192,1) 85%", "rgba(85,113,192,1) 85%", "rgba(85,113,192,1) 90%", "rgba(85,113,192,1) 100%", ], title: 'Total Incidents'
+                                        }, { value: 4, color: parent.gradientColor, gradientColors: ["rgba(212,124,58,1) 1%", "rgba(212,124,58,1) 85%", "rgba(212,124,58,1) 85%", "rgba(212,124,58,1) 90%", "rgba(212,124,58,1) 100%", ], title: 'In progress' },
+                                        { value: 17, color: parent.gradientColor, gradientColors: ["rgba(239,191,45,1) 1%", "rgba(239,191,45,1) 85%", "rgba(239,191,45,1) 85%", "rgba(239,191,45,1) 90%", "rgba(239,191,45,1) 100%", ], title: 'Resolved' }, ]; ChartOptions = { decimalSeparator: ".", thousandSeparator: ",", spaceLeft: 12, spaceRight: 12, spaceTop: 12, spaceBottom: 12, scaleLabel: "<%=value+''%>", yAxisMinimumInterval: 1, scaleShowLabels: true, scaleShowLine: true, scaleLineStyle: "solid", scaleLineWidth: 1, scaleLineColor: "rgba(0,0,0,0.6)", scaleOverlay: false, scaleOverride: false, scaleSteps: 10, scaleStepWidth: 10, scaleStartValue: 0, inGraphDataShow: true, inGraphDataTmpl: '<%=v2%>', inGraphDataFontFamily: "'Open Sans'", inGraphDataFontStyle: "normal bold", inGraphDataFontColor: "rgba(255,255,255,1.00)", inGraphDataFontSize: 12, inGraphDataPaddingX: 0, inGraphDataPaddingY: -5, inGraphDataAlign: "center", inGraphDataVAlign: "top", inGraphDataXPosition: 2, inGraphDataYPosition: 3, inGraphDataAnglePosition: 2, inGraphDataRadiusPosition: 2, inGraphDataRotate: 0, inGraphDataPaddingAngle: 0, inGraphDataPaddingRadius: 0, inGraphDataBorders: false, inGraphDataBordersXSpace: 1, inGraphDataBordersYSpace: 1, inGraphDataBordersWidth: 1, inGraphDataBordersStyle: "solid", inGraphDataBordersColor: "rgba(0,0,0,1)", legend: true, maxLegendCols: 1, legendBlockSize: 15, legendFillColor: 'rgba(255,255,255,0.00)', legendColorIndicatorStrokeWidth: 1, legendPosX: -2, legendPosY: 4, legendXPadding: 9, legendYPadding: 0, legendBorders: false, legendBordersWidth: 1, legendBordersStyle: "solid", legendBordersColors: "rgba(102,102,102,1)", legendBordersSpaceBefore: 5, legendBordersSpaceLeft: 5, legendBordersSpaceRight: 5, legendBordersSpaceAfter: 5, legendSpaceBeforeText: 5, legendSpaceLeftText: 6, legendSpaceRightText: 4, legendSpaceAfterText: 5, legendSpaceBetweenBoxAndText: 5, legendSpaceBetweenTextHorizontal: 5, legendSpaceBetweenTextVertical: 5, legendFontFamily: "'Verdana'", legendFontStyle: "normal normal", legendFontColor: "rgba(245,242,244,0.88)", legendFontSize: 12, showYAxisMin: false, rotateLabels: "smart", xAxisBottom: true, yAxisLeft: true, yAxisRight: false, graphTitleSpaceBefore: 5, graphTitleSpaceAfter: 5, graphTitleBorders: false, graphTitleBordersXSpace: 1, graphTitleBordersYSpace: 1, graphTitleBordersWidth: 1, graphTitleBordersStyle: "solid", graphTitleBordersColor: "rgba(0,0,0,1)", graphTitle: "", graphTitleFontFamily: "'Open Sans'", graphTitleFontStyle: "normal normal", graphTitleFontColor: "rgba(52,152,219,1)", graphTitleFontSize: 26, graphSubTitleSpaceBefore: 5, graphSubTitleSpaceAfter: 5, graphSubTitleBorders: false, graphSubTitleBordersXSpace: 1, graphSubTitleBordersYSpace: 1, graphSubTitleBordersWidth: 1, graphSubTitleBordersStyle: "solid", graphSubTitleBordersColor: "rgba(0,0,0,1)", graphSubTitle: "", graphSubTitleFontFamily: "'Open Sans'", graphSubTitleFontStyle: "normal normal", graphSubTitleFontColor: "rgba(102,102,102,1)", graphSubTitleFontSize: 16, scaleFontFamily: "'Open Sans'", scaleFontStyle: "normal normal", scaleFontColor: "rgba(0,0,0,1)", scaleFontSize: 12, pointLabelFontFamily: "'Open Sans'", pointLabelFontStyle: "normal normal", pointLabelFontColor: "rgba(102,102,102,1)", pointLabelFontSize: 12, angleShowLineOut: true, angleLineStyle: "solid", angleLineWidth: 1, angleLineColor: "rgba(0,0,0,0.1)", percentageInnerCutout: 50, scaleShowGridLines: true, scaleGridLineStyle: "solid", scaleGridLineWidth: 1, scaleGridLineColor: "rgba(0,0,0,0.1)", scaleXGridLinesStep: 1, scaleYGridLinesStep: 3, segmentShowStroke: true, segmentStrokeStyle: "solid", segmentStrokeWidth: 2, segmentStrokeColor: "rgba(255,255,255,1.00)", datasetStroke: true, datasetFill: true, datasetStrokeStyle: "solid", datasetStrokeWidth: 2, bezierCurve: true, bezierCurveTension: 0.4, pointDotStrokeStyle: "solid", pointDotStrokeWidth: 1, pointDotRadius: 3, pointDot: true, scaleTickSizeBottom: 5, scaleTickSizeTop: 5, scaleTickSizeLeft: 5, scaleTickSizeRight: 5, graphMin: 0, barShowStroke: false, barBorderRadius: 0, barStrokeStyle: "solid", barStrokeWidth: 1, barValueSpacing: 20, barDatasetSpacing: 0, scaleShowLabelBackdrop: true, scaleBackdropColor: 'rgba(255,255,255,0.75)', scaleBackdropPaddingX: 2, scaleBackdropPaddingY: 2, animation: true, onAnimationComplete: function () { MoreChartOptions() } };
+                                        DrawTheChart(ChartData, ChartOptions, "chart-02", "Pie");</script>                              
+                                    <div class="clearfix"></div>
+                                </section>
+                            </article>
+                        </section>
+                    </div>
+                    <div class="col-md-3 cameraMonitoring" style="cursor:pointer">
+                        <section class="block">
+                            <article class="monitor">
+                                <h3>Live Camera Monitoring</h3>
+                                <section class="map">
+                                    <a> <img src="images/map.jpg" class="img-responsive" style="width:100%;height:200px"></a>
+                                </section>
+                            </article>
+                            <article class="status">
+                                <h3>Live Camera Status</h3>
+                                <section class="data">
+                                    <canvas id="chart-03" width="250" height="250" style="background-color:rgba(16,51,128,1);border-radius:0px;text-align:center; padding-left:0px;padding-right:0px;padding-top:0px;padding-bottom:0px"></canvas>
+                                    <script>
+                                        function MoreChartOptions() { } var ChartData = [{
+                                            value: 19,
+                                            color: parent.gradientColor, gradientColors: ["rgba(85,113,192,1) 1%", "rgba(85,113,192,1) 85%", "rgba(85,113,192,1) 85%", "rgba(85,113,192,1) 90%", "rgba(85,113,192,1) 100%", ], title: 'Total '
+                                        }, { value: 14, color: parent.gradientColor, gradientColors: ["rgba(212,124,58,1) 1%", "rgba(212,124,58,1) 85%", "rgba(212,124,58,1) 85%", "rgba(212,124,58,1) 90%", "rgba(212,124,58,1) 100%", ], title: 'Active' },
+                                        { value: 5, color: parent.gradientColor, gradientColors: ["rgba(239,191,45,1) 1%", "rgba(239,191,45,1) 85%", "rgba(239,191,45,1) 85%", "rgba(239,191,45,1) 90%", "rgba(239,191,45,1) 100%", ], title: 'Inactive' }, ]; ChartOptions = { decimalSeparator: ".", thousandSeparator: ",", spaceLeft: 12, spaceRight: 12, spaceTop: 12, spaceBottom: 12, scaleLabel: "<%=value+''%>", yAxisMinimumInterval: 1, scaleShowLabels: true, scaleShowLine: true, scaleLineStyle: "solid", scaleLineWidth: 1, scaleLineColor: "rgba(0,0,0,0.6)", scaleOverlay: false, scaleOverride: false, scaleSteps: 10, scaleStepWidth: 10, scaleStartValue: 0, inGraphDataShow: true, inGraphDataTmpl: '<%=v2%>', inGraphDataFontFamily: "'Open Sans'", inGraphDataFontStyle: "normal bold", inGraphDataFontColor: "rgba(255,255,255,1.00)", inGraphDataFontSize: 12, inGraphDataPaddingX: 0, inGraphDataPaddingY: -5, inGraphDataAlign: "center", inGraphDataVAlign: "top", inGraphDataXPosition: 2, inGraphDataYPosition: 3, inGraphDataAnglePosition: 2, inGraphDataRadiusPosition: 2, inGraphDataRotate: 0, inGraphDataPaddingAngle: 0, inGraphDataPaddingRadius: 0, inGraphDataBorders: false, inGraphDataBordersXSpace: 1, inGraphDataBordersYSpace: 1, inGraphDataBordersWidth: 1, inGraphDataBordersStyle: "solid", inGraphDataBordersColor: "rgba(0,0,0,1)", legend: true, maxLegendCols: 1, legendBlockSize: 15, legendFillColor: 'rgba(255,255,255,0.00)', legendColorIndicatorStrokeWidth: 1, legendPosX: -2, legendPosY: 4, legendXPadding: 9, legendYPadding: 0, legendBorders: false, legendBordersWidth: 1, legendBordersStyle: "solid", legendBordersColors: "rgba(102,102,102,1)", legendBordersSpaceBefore: 5, legendBordersSpaceLeft: 5, legendBordersSpaceRight: 5, legendBordersSpaceAfter: 5, legendSpaceBeforeText: 5, legendSpaceLeftText: 6, legendSpaceRightText: 4, legendSpaceAfterText: 5, legendSpaceBetweenBoxAndText: 5, legendSpaceBetweenTextHorizontal: 5, legendSpaceBetweenTextVertical: 5, legendFontFamily: "'Verdana'", legendFontStyle: "normal normal", legendFontColor: "rgba(245,242,244,0.88)", legendFontSize: 12, showYAxisMin: false, rotateLabels: "smart", xAxisBottom: true, yAxisLeft: true, yAxisRight: false, graphTitleSpaceBefore: 5, graphTitleSpaceAfter: 5, graphTitleBorders: false, graphTitleBordersXSpace: 1, graphTitleBordersYSpace: 1, graphTitleBordersWidth: 1, graphTitleBordersStyle: "solid", graphTitleBordersColor: "rgba(0,0,0,1)", graphTitle: "", graphTitleFontFamily: "'Open Sans'", graphTitleFontStyle: "normal normal", graphTitleFontColor: "rgba(52,152,219,1)", graphTitleFontSize: 26, graphSubTitleSpaceBefore: 5, graphSubTitleSpaceAfter: 5, graphSubTitleBorders: false, graphSubTitleBordersXSpace: 1, graphSubTitleBordersYSpace: 1, graphSubTitleBordersWidth: 1, graphSubTitleBordersStyle: "solid", graphSubTitleBordersColor: "rgba(0,0,0,1)", graphSubTitle: "", graphSubTitleFontFamily: "'Open Sans'", graphSubTitleFontStyle: "normal normal", graphSubTitleFontColor: "rgba(102,102,102,1)", graphSubTitleFontSize: 16, scaleFontFamily: "'Open Sans'", scaleFontStyle: "normal normal", scaleFontColor: "rgba(0,0,0,1)", scaleFontSize: 12, pointLabelFontFamily: "'Open Sans'", pointLabelFontStyle: "normal normal", pointLabelFontColor: "rgba(102,102,102,1)", pointLabelFontSize: 12, angleShowLineOut: true, angleLineStyle: "solid", angleLineWidth: 1, angleLineColor: "rgba(0,0,0,0.1)", percentageInnerCutout: 50, scaleShowGridLines: true, scaleGridLineStyle: "solid", scaleGridLineWidth: 1, scaleGridLineColor: "rgba(0,0,0,0.1)", scaleXGridLinesStep: 1, scaleYGridLinesStep: 3, segmentShowStroke: true, segmentStrokeStyle: "solid", segmentStrokeWidth: 2, segmentStrokeColor: "rgba(255,255,255,1.00)", datasetStroke: true, datasetFill: true, datasetStrokeStyle: "solid", datasetStrokeWidth: 2, bezierCurve: true, bezierCurveTension: 0.4, pointDotStrokeStyle: "solid", pointDotStrokeWidth: 1, pointDotRadius: 3, pointDot: true, scaleTickSizeBottom: 5, scaleTickSizeTop: 5, scaleTickSizeLeft: 5, scaleTickSizeRight: 5, graphMin: 0, barShowStroke: false, barBorderRadius: 0, barStrokeStyle: "solid", barStrokeWidth: 1, barValueSpacing: 20, barDatasetSpacing: 0, scaleShowLabelBackdrop: true, scaleBackdropColor: 'rgba(255,255,255,0.75)', scaleBackdropPaddingX: 2, scaleBackdropPaddingY: 2, animation: true, onAnimationComplete: function () { MoreChartOptions() } };
+                                        DrawTheChart(ChartData, ChartOptions, "chart-03", "Pie");</script>
+                                    <!--<ul>
+                        <li>
+                            <h4>Total</h4>
+                            <span>19</span>
+                        </li>
+                        <li>
+                            <h4>Active</h4>
+                            <span>14</span>
+                        </li>
+                        <li>
+                            <h4>Inactive</h4>
+                            <span>05</span>
+                        </li>
+                    </ul>-->
+                                    <div class="clearfix"></div>
+                                </section>
+                            </article>
+                        </section>
+                    </div>
+                    <div class="col-md-3">
+                        
+                        <div class="block1" style="border:1px solid black">
+                            <div class="monitor graph">
+                                
+                                
+                                <!--<h3>Incident Report</h3>-->
+                                <!--<h3 id="incidentanalysis" onclick="openReport();">Incident Analysis</h3>-->
+                               
+                                
+                                <div>
+                                    <div style="text-align:center;font-size:16px;color:white;font-family:'Raleway', sans-serif">
+                                    <!--<a href="https://ispatialtecdev.maps.arcgis.com/apps/webappviewer/index.html?id=c439f077124c474c8c9dd3dacba86f5f" target="_blank" >Incident Analysis </a>-->
+                                        <h3 id="incidentanalysis" style="cursor:pointer">Incident Analysis</h3>
+                                    </div>
+                                    <p>&nbsp;</p>
+                                    <div id="chartdiv"></div>
+                                </div>
+                                
+                            </div>
+                            <article class="status weather">
+                                <h3>Live Weather</h3>
+                               
+
+                                <section class="data">
+                                    <div class="inner widget">
+                                        <div class="col-sm-6 first box" style="background-color:cadetblue;border:1px dashed;text-align:center">
+                                            <label style="padding-top:5px;">Temparature</label>
+                                            <p> 18<sup>o</sup> <i class="fa fa-thermometer-empty"></i></p>
+                                          
+
+                                        </div>
+                                        <div class="col-sm-6 box"  style="background-color:burlywood;border:1px dashed;text-align:center">
+                                       
+                                                <i class="fa fa-thermometer-empty" aria-hidden="true"></i>
+                                        
+                                            <label style="padding-top:5px;">Humidity</label>
+                                                <p>47.5 %</p>
+                                               
+                                         
+                                        </div>
+                                        <div class="col-sm-6 box"  style="background-color:coral;border:1px dashed;text-align:center">
+                                          
+                                                <i class="fa fa-tint" aria-hidden="true"></i>
+                                            <label style="padding-top:5px;">Noise</label>
+                                            
+                                                <p>50.0 dB</p>
+                                              
+                                            
+                                        </div>
+                                        <div class="col-sm-6 box"  style="background-color:lightcoral;border:1px dashed;text-align:center">
+
+                                                <i class="fa fa-thermometer-empty" aria-hidden="true"></i>
+
+                                            <label style="padding-top:5px;">CO</label>
+                                                <p>76.0 ppm</p>
+                                               
+                                           
+                                        </div>
+                                    </div>
+                                    <!--<ul>
+                                        <li>
+                                            <h2>18%</h2>
+                                        </li>
+                                        <li>
+                                            <h4>47.5%</h4>
+                                            <span>Humidity</span>
+                                        </li>
+                                    </ul>
+                                    <ul>
+                                        <li>
+                                            <h4>Inactive</h4>
+                                            <span>100</span>
+                                        </li>
+                                        <li>
+                                            <h4>Active</h4>
+                                            <span>147</span>
+                                        </li>
+                                    </ul>-->
+                                    <div class="clearfix"></div>
+                                </section>
+                            </article>
+                            <!--<article class="status analysis">
+                                <div class="row">
+                                    <div class="col-md-12" style="z-index:99999">
+                                        <a href="https://ispatialtecdev.maps.arcgis.com/apps/webappviewer/index.html?id=c439f077124c474c8c9dd3dacba86f5f"><h3>Incident Analysis</h3></a>
+                                    </div>
+                                </div>
+  
+                            </article>-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="//code.jquery.com/jquery.js"></script>
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="//www.amcharts.com/lib/3/amcharts.js"></script>
+    <script type="text/javascript" src="//www.amcharts.com/lib/3/serial.js"></script>
+    <script type="text/javascript" src="//www.amcharts.com/lib/3/themes/black.js"></script>
+    <script type="text/javascript">
+        function openReport() {
+            alert();
+        }
+AmCharts.makeChart("chartdiv",
+				{
+					"type": "serial",
+					"categoryField": "category",
+					"rotate": true,
+					"startDuration": 1,
+					"theme": "black",
+					"categoryAxis": {
+						"gridPosition": "start"
+					},
+					"trendLines": [],
+					"graphs": [
+						{
+							"balloonText": "[[title]] of [[category]]:[[value]]",
+							"fillAlphas": 1,
+							"id": "AmGraph-1",
+							"title": "graph 1",
+							"type": "column",
+							"valueField": "column-1"
+						}
+					],
+					"guides": [],
+					"valueAxes": [
+						{
+							"id": "ValueAxis-1",
+							"title": ""
+						}
+					],
+					"allLabels": [],
+					"balloon": {},
+					"legend": {
+						"enabled": true,
+						"useGraphSettings": true
+					},
+					"titles": [
+						{
+							"id": "Title-1",
+							"size": 15,
+							"text": ""
+						}
+					],
+					"dataProvider": [
+						{
+			                "category": "Fire",
+			                "column-1": "4"
+			            },
+			            {
+			                "category": "Traffic",
+			                "column-1": "2"
+			            },
+			            {
+			                "category": "Theft",
+			                "column-1": "6"
+			            },
+			            {
+			                "category": "kidnapping",
+			                "column-1": "8"
+			            }, {
+			                "category": "Fire",
+			                "column-1": "4"
+			            },
+			            {
+			                "category": "Property crime",
+			                "column-1": "2"
+			            },
+			            {
+			                "category": "Asssault",
+			                "column-1": "1"
+			            },
+			            {
+			                "category": "Robbery",
+			                "column-1": "3"
+			            },
+			            {
+			                "category": "Breaking & Entering",
+			                "column-1": "4"
+			            },
+			            {
+			                "category": "Drugs",
+			                "column-1": "2"
+			            },
+			            {
+			                "category": "Missing Person",
+			                "column-1": "3"
+			            }
+					]
+				}
+			);
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $(".vehicleMonitoring").click(function () {
+                //window.location.href="index.html?src=policecars";
+                window.open(
+                  'index.html?src=policecars',
+                  '_blank' // <- This is what makes it open in a new window.
+                );
+        });
+        $( ".incidentMonitoring" ).click(function() {
+            // window.location.href = "index.html?src=incident";
+            window.open(
+                  'index.html?src=incident',
+                  '_blank' // <- This is what makes it open in a new window.
+                );
+        });
+        $( ".cameraMonitoring" ).click(function() {
+            //window.location.href = "index.html?src=camera";
+            window.open(
+                  'index.html?src=camera',
+                  '_blank' // <- This is what makes it open in a new window.
+                );
+        });
+        $("#incidentanalysis").click(function () {
+          
+                window.open(
+                  'https://ispatialtecdev.maps.arcgis.com/apps/webappviewer/index.html?id=c439f077124c474c8c9dd3dacba86f5f',
+                  '_blank' // <- This is what makes it open in a new window.
+                );
+        });
+       
+        });
+    </script>
+</body>
+
+</html>

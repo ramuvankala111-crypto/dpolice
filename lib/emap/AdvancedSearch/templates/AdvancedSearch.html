@@ -1,0 +1,90 @@
+﻿<div>
+    <div class="form-group">
+        <div>
+            ${_i18n.MapServiceLabel}:
+        </div>
+        <div>
+            <select name="MapService" data-dojo-attach-point="selectMapServ" style="width: 100%;" id="ADV_selectMapServ" 
+                    data-dojo-attach-event="onchange:getLayerNames" class="form-control AdvancedSelectClass">
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <div>${_i18n.LayerLabel}:</div>
+        <div>
+            <select name="Layer" data-dojo-attach-point="selectLayer" style="width: 100%;"
+                    data-dojo-attach-event="onchange:getFieldNames" class="form-control AdvancedSelectClass">
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <div>${_i18n.FieldsLabel}:</div>
+        <div>
+            <select name="Fields" data-dojo-attach-point="selectField" style="width: 100%;"
+                    data-dojo-attach-event="onchange:getUniqueValues" class="form-control AdvancedSelectClass">
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <div>${_i18n.OperatorLabel}:</div>
+        <div>
+            <select name="Operators" data-dojo-attach-point="selectOperator" style="width: 100%;" data-dojo-attach-event="onchange:setControlVisibility" class="form-control">
+                <option value="=">Equal</option>
+                <option value="<>">Not Equal</option>
+                <!--<option value="Like">Like</option>-->
+                <option value="Like">Contain</option>
+                <option value=">">Greater Than</option>
+                <option value=">=">Greater Than or Equal</option>
+                <option value="<">Less Than</option>
+                <option value="<=">Less Than or Equal</option>
+                <option value="is null">IS NULL</option>
+                <option value="is not null">NOT NULL</option>
+                <!--<option value="*">Select All</option>-->
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <div>
+            <input type="radio" data-dojo-attach-point="radAnd" name="condition" value="And" checked="checked">&nbsp;${_i18n.AndLabel}
+            <input type="radio" data-dojo-attach-point="radOr" name="condition" value="Or">&nbsp;${_i18n.OrLabel}
+        </div>
+
+    </div>
+    <div class="form-group">
+        <div>
+            <input type="radio" data-dojo-attach-point="radAddValue" name="Value" value="AddValue" data-dojo-attach-event="onchange:enableordisableControls">${_i18n.AddValueLabel}
+            <input type="text" data-dojo-attach-point="txtAddValue" style="width: 100%;" disabled="disabled" class="form-control" maxlength="50">
+        </div>
+        <div>
+            <input type="radio" data-dojo-attach-point="radSelectValue" name="Value" value="SelectValue" checked="checked" data-dojo-attach-event="onchange:enableordisableControls">${_i18n.SelectValueLabel}
+            <select name="SelectValue" data-dojo-attach-point="selectValue" style="width: 100%;" class="form-control"></select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="search-add-remove-btn">
+            <button data-dojo-attach-point="Add" data-dojo-type="dijit/form/Button" data-dojo-attach-event="onclick:addCondition" class="btn btn-default btn-sm "><span class="glyphicon glyphicon-plus-sign "></span> ${_i18n.AddButtonLabel}</button>&nbsp;&nbsp;
+            <button data-dojo-attach-point="Remove" data-dojo-type="dijit/form/Button" data-dojo-attach-event="onclick:removeCondition" class="btn btn-default btn-sm">
+                <span class="glyphicon glyphicon-minus-sign"></span>
+                ${_i18n.RemoveButtonLabel}
+              
+            </button>
+        </div>
+        <div class="search-select">
+            <select data-dojo-attach-point="selectWhere" multiple="multiple" style="width:100%;height:30px " class="advance-select"></select>
+        </div>
+        
+    </div>
+    <div class="form-group" style="text-align:right">
+        <button data-dojo-attach-point="search" data-dojo-type="dijit/form/Button" type="button" data-dojo-attach-event="onclick:_btnSearchClick" class="btn btn-success">
+            ${_i18n.SearchButtonLabel}
+        </button>
+        <button data-dojo-attach-point="clear" data-dojo-attach-event="onclick:_btnClearClick" data-dojo-type="dijit/form/Button" type="button" class="btn btn-warning">
+            ${_i18n.ClearButtonLabel}
+        </button>
+    </div>
+
+</div>

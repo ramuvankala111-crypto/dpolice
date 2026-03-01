@@ -1,0 +1,38 @@
+﻿
+.navigation
+{
+    height:405px!important;
+    top:137px;
+}
+.widget-controller
+{
+    top:110px;
+}
+
+.widget-fluid .ui-accordion .ui-accordion-content, #default .ui-accordion .ui-accordion-content{
+
+    max-height: 363px;
+}
+
+#search .ui-accordion .ui-accordion-content{
+
+     max-height:328px;  
+}
+
+#maps .ui-accordion .ui-accordion-content{
+
+    max-height:255px;
+}
+
+
+#legend .ui-accordion .ui-accordion-content{
+
+    max-height:363px;
+}
+
+
+ /* center the image in the popup */
+      .esriViewPopup .gallery { margin: 0 auto !important; }
+      /* CSS for Cluster Layer */
+      #clusters_layer > circle { cursor: pointer; }
+      #clusters_layer > text { cursor: pointer; }

@@ -1,0 +1,387 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+    <!--[if gt IE 8]>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <![endif]-->
+    <title>FSCAD RESERVE UPDATE</title>
+    <link href="css/stylesheets.css" rel="stylesheet" type="text/css" />
+    <!--<link href="../lib/jquery.growl/jquery.growl.css" rel="stylesheet" />
+    <link href="../lib/jquery.growl/animate.min.css" rel="stylesheet" />
+    <link href='//fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>-->
+    <!--<link href="css/loadingstyles.css" rel="stylesheet" />-->
+    <!--[if lt IE 10]>
+        <link href="css/ie.css" rel="stylesheet" type="text/css" />
+    <![endif]-->
+
+    <link rel="stylesheet" href="//js.arcgis.com/3.11/dijit/themes/claro/claro.css">
+    <link rel="stylesheet" href="//js.arcgis.com/3.11/esri/css/esri.css">
+    <link href="../css/emap.css" rel="stylesheet" />
+    <link href="../css/jquery.alerts.css" rel="stylesheet" />
+    <link href="../css/jquery.loadmask.css" rel="stylesheet" />
+
+    <link href="../js/Apps/FS/FS.css" rel="stylesheet" />
+
+
+    <link href="../lib/select2/select2.css" rel="stylesheet" />
+    <link href="../lib/select2/select2-bootstrap.css" rel="stylesheet" />
+
+    <script type='text/javascript' src='js/plugins/jquery/jquery.min.js'></script>
+    <script type='text/javascript' src='js/plugins/jquery/jquery-ui-1.10.1.custom.min.js'></script>
+    <script type='text/javascript' src='js/plugins/jquery/jquery-migrate-1.1.1.min.js'></script>
+    <script type='text/javascript' src='js/plugins/jquery/globalize.js'></script>
+    <script type='text/javascript' src='js/plugins/other/excanvas.js'></script>
+    <script type='text/javascript' src='js/plugins/other/jquery.mousewheel.min.js'></script>
+    <script type='text/javascript' src='js/plugins/bootstrap/bootstrap.min.js'></script>
+    <script type='text/javascript' src='js/plugins/cookies/jquery.cookies.2.2.0.min.js'></script>
+
+    <script type='text/javascript' src='js/plugins/epiechart/jquery.easy-pie-chart.js'></script>
+    <script type='text/javascript' src='js/plugins/knob/jquery.knob.js'></script>
+    <script type='text/javascript' src='js/plugins/sparklines/jquery.sparkline.min.js'></script>
+    <script type='text/javascript' src='js/plugins/pnotify/jquery.pnotify.min.js'></script>
+    <script type='text/javascript' src='js/plugins/datatables/jquery.dataTables.min.js'></script>
+
+
+    <script type='text/javascript' src="js/plugins/uniform/jquery.uniform.min.js"></script>
+
+
+    <script type='text/javascript' src='js/plugins/tagsinput/jquery.tagsinput.min.js'></script>
+
+    <script type='text/javascript' src='js/plugins/animatedprogressbar/animated_progressbar.js'></script>
+    <script type='text/javascript' src='js/plugins/hoverintent/jquery.hoverIntent.minified.js'></script>
+
+    <script type='text/javascript' src='js/plugins/filetree/jqueryFileTree.js'></script>
+    <script type='text/javascript' src='js/plugins/slidernav/slidernav-min.js'></script>
+    <script type='text/javascript' src='js/plugins/isotope/jquery.isotope.min.js'></script>
+    <script type='text/javascript' src='js/plugins/jnotes/jquery-notes_1.0.8_min.js'></script>
+    <script type='text/javascript' src='js/plugins/jcrop/jquery.Jcrop.min.js'></script>
+    <script type='text/javascript' src='js/plugins/ibutton/jquery.ibutton.min.js'></script>
+    <script type='text/javascript' src='js/plugins/scrollup/jquery.scrollUp.min.js'></script>
+    <script type='text/javascript' src='js/plugins.js'></script>
+    <script type='text/javascript' src='js/charts.js'></script>
+    <script type='text/javascript' src='js/actions.js'></script>
+    <script type='text/javascript' src="js/tree-menu/jquery.bonsai.js"></script>
+    <script type='text/javascript' src="js/tree-menu/jquery.qubit.js"></script>
+    <script type='text/javascript' src="js/tree-menu/jquery.json-list.js"></script>
+
+
+    <script src="../js/jquery.alerts.js"></script>
+    <script src="../js/jquery.loadmask.js"></script>
+
+    <script src="../lib/select2/select2.min.js"></script>
+
+
+    <!--<link href="css/loading.css" rel="stylesheet" />-->
+    <!--[if gte IE 9]>
+      <style type="text/css">
+        .gradient {
+           filter: none;
+        }
+      </style>
+    <![endif]-->
+
+    <script>
+        $(function () {
+            $(".accordion").accordion({
+                collapsible: true
+            });
+
+
+        });
+
+        function changeLanguage() {
+
+            if (location.search.substring(1) == "") {
+                $("#changelang").attr("href", "FoodSecurity.html?ar");
+            }
+            else {
+                $("#changelang").attr("href", "FoodSecurity.html");
+            }
+
+        }
+    </script>
+
+    <style>
+        .esriOverviewMap.ovwBR .ovwShow, .esriOverviewMap.ovwTL .ovwHide {
+            background: url('img/arrow-up-left.png') no-repeat;
+            width: 32px;
+            height: 32px;
+        }
+
+        .esriOverviewMap.ovwTL .ovwShow, .esriOverviewMap.ovwBR .ovwHide {
+            background: url('img/arrow-down-right.png') no-repeat;
+            width: 32px;
+            height: 32px;
+        }
+    </style>
+
+
+</head>
+<body class="claro ssDaB">
+
+
+
+    <div id="divLoading" style="position: absolute; width: 100%; text-align: center; vertical-align: middle; top: 0px; right: 0px; bottom: 0px; left: 0px; z-index: 999999;background-color:white ">
+        <img src="img/loading_icon.gif" style="height:250px;width:250px" />
+    </div>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $(".tool-class").tooltip({
+                placement: "right",
+                title: "tooltip on left",
+            });
+        });
+    </script>
+    <div class="content">
+
+        <div class="widget-controller">
+            <button id="hide" class="btn btn-primary" style="border: 1px solid #013365; line-height: 21px; padding-top: 3px; "><img src="img/arrow-left-double-2.png" /></button>
+            <button id="show" class="btn btn-primary" style="border: 1px solid #013365"><img src="img/arrow-right-double-2.png" /></button>
+        </div>
+        <div class="navigation">
+            <ul class="main hi-icon-wrap hi-icon-effect-1 hi-icon-effect-1a" id="leftmenu" style="width:40px;">
+                <li style="display:none"><a href="#FF" class="active"><img src="img/facility.png" class="menuImageStyle" /></a></li>
+                <li><a href="#USR" id="UpdateSR" class="tool-class" data-toggle="tooltip" data-placement="right" data-original-title="Update&nbsp;Strategic&nbsp;Reserves" id="btnReserveUpdate"><img src="img/db_update.png" class="menuImageStyle" /></a></li>
+                <li><a href="#default" id="Layers" class="tool-class" data-toggle="tooltip" data-placement="left" data-original-title="Layers"><img src="img/layers.png" class="menuImageStyle" /> </a></li>
+                <li><a href="#ui" id="MapTools" class="tool-class" data-toggle="tooltip" data-placement="right" data-original-title="Map&nbsp;Tools"><img src="img/tools.png" class="menuImageStyle" /></a></li>               
+                <li><a href="#search" id="ASSearch" class="tool-class" data-toggle="tooltip" data-placement="right" data-original-title="Advanced&nbsp;Search"><img src="img/search1.png" class="menuImageStyle" /></a></li>
+                <li><a href="#maps" id="MapSharing" class="tool-class" data-toggle="tooltip" data-placement="right" data-original-title="Map&nbsp;Sharing"><img src="img/share.png" class="menuImageStyle" /></a></li>
+                <li><a href="#legend" id="Legend" class="tool-class" data-toggle="tooltip" data-placement="right" data-original-title="Legend"><img src="img/navigation-markers.png" class="menuImageStyle" /> </a></li>
+
+            </ul>
+
+            <div class="control"></div>
+
+            <div class="submain hi-icon-wrap hi-icon-effect-1 hi-icon-effect-1a MainMenuScroll">
+                <div id="USR">
+                    <div class="widget-fluid ">
+                        <div class="accordion">
+                            <h3 class="i18nReplace"><i class="hi-icon icon-th-list"></i>{i18n.UpdateSR}</h3>
+                            <div id="SRWidgetParent" >
+                                <div id="SRWidget">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                   
+                </div>
+                <div id="default">
+                    <div class="widget-fluid ">
+                        <div class="accordion">
+                            <h3 class="i18nReplace"><i class="hi-icon icon-th-list"></i>{i18n.TOCLabel}</h3>
+                            <div id="tocWidgetParent" style="padding-top:5px;">
+                                <div id="tocWidget">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    
+                </div>
+                <div id="legend">
+                    <div class="widget-fluid">
+                        <div class="accordion">
+                            <h3 class="i18nReplace"><i class="hi-icon icon-th-list"></i>{i18n.Legend}</h3>
+                            <div id="legendDiv"></div>
+                        </div>
+                    </div>
+
+                </div>
+              
+                <div id="search">
+                    <div class="widget-fluid">
+                        <div class="accordion">
+                            <h3 class="i18nReplace"><i class="hi-icon icon-search-1"></i>{i18n.SpatialSearch}</h3>
+
+                            <div id="spatialSearchWidgetParent">
+                                <div id="spatialSearchWidget">
+                                </div>
+                            </div>
+
+                            <h3 class="i18nReplace"><i class="hi-icon icon-search"></i>{i18n.AdvancedSearch}</h3>
+                            <div id="advancedSearchParent" style="overflow:auto">
+                                <div id="advancedSearch">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+                <div id="ui">
+                    <div class="widget-fluid">
+                        <div class="accordion">
+
+                            <h3 class="i18nReplace"><i class="hi-icon icon-ruler"></i>{i18n.MeasurementLabel}</h3>
+                            <div id="MeasureDivParent">
+                                <div id="MeasureDiv"></div>
+                            </div>
+                            <h3 class="i18nReplace"><i class="hi-icon icon-binoculars"></i>{i18n.GOTOPointLabel}</h3>
+                            <div id="ZoomDivParent">
+                                <div id="pnlGoToXY"></div>
+                            </div>
+                            <h3 class="i18nReplace"><i class="hi-icon icon-brush-2"></i>{i18n.RedliningLabel}</h3>
+                            <div id="draw_pnldrawToolsParent">
+                                <div id="draw_pnldrawTools"></div>
+                            </div>
+
+
+
+
+                        </div>
+                    </div>                    
+                </div>
+                <div id="maps">
+                    <div class="widget-fluid">
+                        <div class="accordion">
+                            <h3 class="i18nReplace"><i class="hi-icon icon-print"></i>{i18n.ExportMapLabel}</h3>
+                            <div id="printDivParent">
+                                <div id="printdiv">
+                                </div>
+                            </div>
+                            <h3 class="i18nReplace"><i class="hi-icon icon-map"></i>{i18n.eMailMapLabel}</h3>
+                            <div id="eMailDivParent">
+                                <div id="eMailDiv"></div>
+                            </div>
+                        </div>
+                        <ul class="fmenu">
+                            <li> <a href="#" id="utility_savemap" class="i18nReplace"><i class="hi-icon icon-floppy"></i>{i18n.SaveMapLabel}</a> </li>
+                            <li>
+                                <a href="#" id="utility_loadmap" class="i18nReplace"><i class="hi-icon icon-map"></i>{i18n.LoadMapLabel}</a>
+
+                            </li>
+
+                        </ul>
+                    </div>
+                  
+                </div>
+
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            var package_path = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/'));
+            var dojoConfig = {
+                //The location.pathname.replace() logic below may look confusing but all its doing is
+                // enabling us to load the api from a CDN and load local modules from the correct location.
+                locale: location.search.substring(1) === "" ? "en-us" : location.search.substring(1),
+                packages: [{
+                    name: "application",
+                    location: package_path + '/../lib/bootstrapmap/js/'
+                },
+                {
+                    name: "emap",
+                    location: package_path + '/../lib/emap/'
+                }
+                ],
+                parseOnLoad: false
+            };
+        </script>
+        <script src="//js.arcgis.com/3.11/"></script>
+        <script src="../js/Apps/FS/emapConfig.js"></script>
+        <script src="../js/Apps/FS/initMap.js"></script>
+
+        <div class="header-container">
+
+            <div class="arrow-top-header">
+                <img src="img/arrow-left-double-2.png" class="arrow-up" onclick="slideWindow3();" />
+                <img src="img/arrow-left-double-2.png" onclick="slideWindow4();" class="arrow-down" style="display:none;" />
+            </div>
+            <div class="top-head-div">
+
+                <h1 style="top: -4px; font-size: 15px; " class="i18nReplace">{i18n.FSTitle}</h1>
+                <div id="NavToolbar"></div>
+            </div>
+            <script type="text/javascript">
+                var counter = 0;
+                function slideWindow() {
+              
+                    $('.dropdown-toggle-div').slideToggle("slow");
+                    if (counter % 2 == 0) {
+                        $("#imgarrowdown").attr("src", "img/arrow_up.png");
+                        counter = 1;
+                    }
+                    else {
+                        $("#imgarrowdown").attr("src", "img/arrow_down.png");
+                        counter = 0;
+                    }
+
+
+                }
+               
+                function slideWindow3() {
+                    $('.top-head-div').slideToggle("slow");
+                    $(this).hide();
+                    $('.arrow-down').show();
+                    $('.arrow-up').hide();
+
+                }
+
+
+                function slideWindow4() {
+                    $('.top-head-div').slideToggle("slow");
+                    $(this).hide();
+                    $('.arrow-up').show();
+                    $('.arrow-down').hide();
+
+                }
+            </script>
+            <div class="search-tool">
+
+                <div id="searchBarParentDiv"></div>
+                <div style="background-color: #013365;height:32px;" onclick="slideWindow();" class="advanced-search-main">
+                    <a href="#" id="advancedFF-search" class="advancedFFDiv i18nReplace">{i18n.SearchFacilityLabel}<img src="img/arrow_down.png" id="imgarrowdown" /></a>
+
+                </div>
+
+                <div class="dropdown-toggle-div" style="display: none; background-color: #F5F5F5;">
+                    <div id="facilityFinder">
+                    </div>
+
+
+                </div>
+            </div>
+            <div class="transparent-holders">
+                <div class="transparent-bg login-bg"></div>
+                <h4>
+                    <a id="changelang" onclick="changeLanguage();" class="i18nReplace">{i18n.languageLabel}</a>
+                    <a href="Help/FSCADHelp.html" target="_blank"><img src="img/help.png" title="Help" /></a>
+                </h4>
+            </div>
+        </div>
+
+        <div id="map">
+            <img src="img/adfcalogo.png" style="position:absolute; left:0;top:0px;padding:10px;width:90px;height:90px;z-index:9999" />
+            <span id="info" style="position: absolute; bottom: 0px; width: 95%; text-align: center; color: #000; z-index: 9999; font-family: Verdana; font-size: 8pt; font-weight: bold;"></span>
+            <span id="scale" style="position: absolute; bottom: 0px; left: 24px; color: #000; z-index: 9999; font-family: Verdana; font-size: 8pt; font-weight: bold"></span>
+        </div>
+    </div>
+
+    <script>
+        $("#hide").click(function () {
+            $(".navigation").hide("slide",
+                        { direction: "left" }, 500);
+            $(this).hide();
+            $("#show").show();
+        });
+
+        $("#show").click(function () {
+            $(".navigation").show("slide",
+                         { direction: "left" }, 500);
+            $(this).hide();
+            $("#hide").show();
+
+        });
+
+
+
+    </script>
+
+
+
+
+</body>
+</html>

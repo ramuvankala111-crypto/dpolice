@@ -1,0 +1,1355 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, shrink-to-fit=no, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Dubai Police Map Viewer</title>
+    <!-- Bootstrap Core CSS -->
+  
+    <link href="dashboard/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard/css/font-awesome.min.css">
+    
+    <!-- Custom CSS -->
+    <link href="dashboard/css/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard/css/esri.css">
+    <link href="dashboard/css/jquery-ui.css" rel="stylesheet">
+    <link rel="icon" href="dashboard/images/logo2.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="dashboard/images/logo2.ico" type="image/x-icon" />
+    <link href="dashboard/css/custom-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="//js.arcgis.com/3.11/dijit/themes/claro/claro.css">
+    <link rel="stylesheet" href="//js.arcgis.com/3.11/esri/css/esri.css">
+    <link href="/emapDPolice/lib/select2/select2.css" rel="stylesheet" />
+    <link href="../emapDPolice/lib/slick/slick.css" rel="stylesheet" />
+    <link href="../emapDPolice/lib/slick/slick-theme.css" rel="stylesheet" /> 
+    <link href="/emapDPolice/css/jquery.datetimepicker.css" rel="stylesheet" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.0/jquery-confirm.min.css">
+    
+    <style>
+        .popup-box .modal-dialog .modal-content {
+            background: #2f3243;
+            color: #fff;
+        }
+
+            .popup-box .modal-dialog .modal-content .modal-body {
+                background: #3e425a;
+            }
+
+        .popup-box .modal-content .battery-icon {
+            font-size: 25px;
+        }
+
+        .popup-box .modal-content .battery-text {
+            font-size: 25px;
+        }
+
+        .popup-box .modal-content .modal-header {
+            padding: 9px;
+        }
+
+            .popup-box .modal-content .modal-header .modal-title {
+                font-size: 14px;
+                text-transform: uppercase;
+                font-weight: 600;
+            }
+
+        .popup-box .modal-content > div {
+            display: inline-block;
+            width: 100%;
+        }
+
+        .popup-box .modal-content .modal-footer {
+            border: 0;
+        }
+
+        .popup-box .info p strong {
+            color: #989ebf;
+        }
+
+        .popup-box .info p span {
+            color: #c9caae;
+            font-size: 25px;
+        }
+
+        .popup-box .info p strong {
+            color: #989ebf;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .popup-box .info p {
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .popup-box .carousel-inner {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border: 3px solid #c9caae;
+        }
+
+        .popup-box .modal-content .modal-footer button {
+            background: transparent !important;
+            color: #fff !important;
+        }
+
+        .popup-box .modal-header .close {
+            color: #fff !important;
+            opacity: 1;
+        }
+
+        .popup-box .info p:before {
+            position: absolute;
+            top: auto;
+            bottom: 0;
+            right: 0;
+            height: 1px;
+            width: 100%;
+            content: '';
+            background-color: #fff;
+            background: -moz-linear-gradient(left, rgba(160,216,239,1) 0%, rgba(254,255,255,0) 100%);
+            background: -webkit-linear-gradient(left, rgba(160,216,239,1) 0%,rgba(254,255,255,0) 100%);
+            background: linear-gradient(to right, rgba(160,216,239,1) 0%,rgba(254,255,255,0) 100%);
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#a0d8ef', endColorstr='#00feffff',GradientType=1 );
+        }
+
+        .popup-box .carousel-control .fa-angle-double-right, .popup-box .carousel-control .fa-angle-double-left {
+            top: 50%;
+            margin-left: -10px;
+            position: absolute;
+        }
+
+        .popup-box .cc-videos .video > span {
+            display: inline-block;
+            width: 100%;
+            background: #2f3243;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .popup-box .cc-videos .video {
+            margin-bottom: 10px;
+        }
+
+            .popup-box .cc-videos .video iframe {
+                border: 0;
+            }
+
+        .step {
+            text-align: center;
+            margin-left: 30px;
+            margin-right: 30px;
+        }
+
+            .step .col-md-2 {
+                background-color: #fff;
+                border: 1px solid #C0C0C0;
+                border-right: none;
+                color: #fff;
+                font-weight: 600;
+            }
+
+                .step .col-md-2:last-child {
+                    border: 1px solid #C0C0C0;
+                }
+
+                .step .col-md-2:first-child {
+                    border-radius: 5px 0 0 5px;
+                }
+
+                .step .col-md-2:last-child {
+                    border-radius: 0 5px 5px 0;
+                }
+
+                .step .col-md-2:hover {
+                    color: #fff;
+                    cursor: pointer;
+                }
+
+            .step .activestep {
+                color: #fff;
+                /*height: 100px;*/
+                margin-top: -7px;
+                padding-top: 7px;
+                border-left: 3px solid #ddd !important;
+                border-right: 3px solid #ddd !important;
+                border-top: 3px solid #ddd !important;
+                border-bottom: 3px solid #ddd !important;
+                vertical-align: central;
+            }
+
+            .step .row-default {
+                background-color: #428bca;
+            }
+
+            .step .row-green {
+                background-color: #5cb85c;
+            }
+
+            .step .row-red {
+                background-color: #d9534f;
+            }
+
+            .step .row-grey {
+                background-color: grey;
+            }
+
+
+            .step .row-yellow {
+                background-color: #f0ad4e;
+            }
+
+            .step .row-voilet {
+                background-color: #9c27b0;
+            }
+
+            .step .row-azure {
+                background-color: #27a0a0;
+            }
+
+            .step .glyphicon {
+                padding-top: 15px;
+                font-size: 20px;
+                color: #fff;
+            }
+
+        .top-menu {
+            text-align: center;
+        }
+
+            .top-menu ul {
+                margin: 0;
+                padding: 0;
+            }
+
+                .top-menu ul li {
+                    display: inline-block;
+                }
+
+                    .top-menu ul li a {
+                        background: rgb(28,100,158);
+                        background: -moz-linear-gradient(-45deg, rgba(28,100,158,1) 0%, rgba(28,100,158,1) 46%, rgba(34,35,53,1) 100%);
+                        background: -webkit-linear-gradient(-45deg, rgba(28,100,158,1) 0%,rgba(28,100,158,1) 46%,rgba(34,35,53,1) 100%);
+                        background: linear-gradient(135deg, rgba(28,100,158,1) 0%,rgba(28,100,158,1) 46%,rgba(34,35,53,1) 100%);
+                        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#1c649e', endColorstr='#222335',GradientType=1 );
+                        padding: 8px 15px 5px;
+                        line-height: 13px;
+                        display: inline-block;
+                        text-decoration: none;
+                        text-transform: uppercase;
+                    }
+
+                        .top-menu ul li a:hover, .top-menu ul li a:focus {
+                            background: #222335;
+                            color: #fff;
+                        }
+
+                    .top-menu ul li.active a {
+                        background: #222335;
+                        color: #fbff22;
+                    }
+
+                    /*.top-menu ul li:first-child a span {
+                        color: #fafe21;
+                    }
+
+                    .top-menu ul li:nth-child(2) a span {
+                        color: #42dd87;
+                    }*/
+                    .top-menu ul li a span {
+                        font-size: 20px;
+                        display: inline-block;
+                        width: 100%;
+                        padding: 6px 8px 0;
+                    }
+
+                    .top-menu ul li:first-child a {
+                        border-radius: 50px 0 0 50px;
+                        padding-left: 20px !important;
+                    }
+
+                    .top-menu ul li:last-child a {
+                        border-radius: 0 50px 50px 0;
+                        padding-right: 20px !important;
+                    }
+
+        .head_top {
+            top:5px;
+            position: absolute;
+    width: 785px;
+    left: 0;
+            color: #FFF;
+            list-style-type: none;
+            z-index: 999;
+            background-color: #008755;
+            text-align: center;
+            border-radius: 20px;
+    right: 0;
+    margin: auto;
+        }
+        .head_top label{
+            margin:0 !important;
+        }
+
+            .head_top ul {
+                text-align: center;
+                margin: 0;
+                padding: 0;
+            }
+
+            .head_top li {
+                list-style-type: none;
+                display: inline;
+                padding: 10px 20px;
+                border-left: 3px solid #FFF;
+                height: 35px;
+                line-height: 35px;
+            }
+
+            .head_top ul li:nth-child(1) {
+                border-left: none;
+            }
+    </style>
+    <script>
+       
+       
+       
+
+        function showLiveStrem()
+        {
+
+            $("#divLiveStream").show();
+            $("#divPlayback1").addClass("hide");
+            $("#divDate").addClass("hide");
+            $("#hypLiveStream").css("color", "white");
+            $("#hypPlayback").css("color", "#337ab7");
+        }
+        function showPlayback()
+        {
+            $("#divDate").removeClass("hide");
+            $("#divPlayback1").removeClass("hide");
+            $("#divLiveStream").hide();
+            url = "https://www.youtube.com/embed/spr6zk579Xo"
+            //var url = "https://www.youtube.com/embed/" + videoID;
+            // $('#myIframe').attr('src', url)
+            $("#hypLiveStream").css("color", "#337ab7");
+            $("#hypPlayback").css("color", "white");
+        }
+        function playVedio()
+        {
+            var date = $("#datepicker").val();
+            var newdate = new Date(date);
+            var embedid;
+            var day = newdate.getDate();
+            if (day % 2 == 0)
+                embedid = "if91GyWP3zQ";
+            else
+                embedid = "AujZrQr3Ih4";
+            $('#myIframe').attr('src', "https://www.youtube.com/embed/"+embedid)
+
+        }
+    </script>
+</head>
+<body>
+    <div class="loader">
+        <img src="dashboard/images/logo2.png">
+        <div class="logo-loader"></div>
+    </div>
+    <div id="wrapper">
+
+        <div class="head_top">
+            <ul id="LayerNames" style="list-style:none">
+                
+                <li style="cursor:pointer" id="liCamera"><i class="fa fa-dot-circle-o" style="font-size:16px;"></i>&nbsp; <input type="checkbox" checked="checked" class="hide"> Camera</li>
+                <li style="cursor:pointer" id="liIncident"><i class="fa fa-dot-circle-o" style="font-size:16px;"></i>&nbsp;<input type="checkbox" checked="checked" class="hide"> Incident</li>
+                <li style="cursor:pointer" id="liPoliceCars"><i class="fa fa-dot-circle-o" style="font-size:16px;"></i>&nbsp;<input type="checkbox" checked="checked" class="hide"> PoliceCars</li>
+                <li style="cursor:pointer" id="liPoliceStations"><i class="fa fa-dot-circle-o" style="font-size:16px;"></i>&nbsp;<input type="checkbox" checked="checked" class="hide"> PoliceStations</li>
+                <li style="cursor:pointer" id="liDrones"><i class="fa fa-dot-circle-o" style="font-size:16px;"></i>&nbsp;<input type="checkbox" checked="checked" class="hide"> Drones</li>
+                <li style="cursor:pointer" id="liWeather"><i class="fa fa-dot-circle-o" style="font-size:16px;"></i>&nbsp;<input type="checkbox" checked="checked" class="hide"> Weather&nbsp;Stations</li>
+            </ul>
+        </div>
+    </div>
+    <!-- Sidebar -->
+    <div id="viewDiv"></div>
+    <div id="sidebar-wrapper">
+        <a class="sideBarMenu"><i class="fa fa-bar-chart" aria-hidden="true"></i></a>
+        <div id="NavToolbar"></div>
+        <!--<div class="right-nav">
+          <ul class="nav navbar-nav map-tools">
+            <li data-toggle="tooltip" data-placement="left" title="Identify"><a href="#"><i class="fa fa-info-circle" aria-hidden="true"></i></a></li>
+            <li data-toggle="tooltip" data-placement="left" title="Zoom In"><a href="#"><i class="fa ci icon-zoom-in" aria-hidden="true"></i></a></li>
+            <li data-toggle="tooltip" data-placement="left" title="Zoom Out"><a href="#"><i class="fa ci icon-zoom-out" aria-hidden="true"></i></a></li>
+            <li><a href="#" data-toggle="tooltip" data-placement="left" title="Previous Map"><i class="fa ci icon-search-next" aria-hidden="true"></i></a></li>
+            <li data-toggle="tooltip" data-placement="left" title="Next Map"><a href="#"><i class="fa ci icon-search-prev" aria-hidden="true"></i></a></li>
+            <li data-toggle="tooltip" data-placement="left" title="Full View"><a href="#"><i class="fa fa-arrows-alt" aria-hidden="true"></i></a></li>
+            <li data-toggle="tooltip" data-placement="left" title="Pan"><a href="#"><i class="fa fa-hand-paper-o" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>-->
+        <div class="sideBarContainer">
+            <div class="topHeader">
+                <header>
+                    <h2><i class="fa ci icon-dashboard-search"></i> Reports</h2>
+                </header>
+            </div>
+            <div class="contentBody">
+                <div class="dynTabSec">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#repDynTab1">Asset Inventory</a></li>
+                        <li><a data-toggle="tab" href="#repDynTab2">Individual Assets</a></li>
+                        <li><a data-toggle="tab" href="#repDynTab3">Asset Condition</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div id="repDynTab1" class="assetInventSelSec tab-pane fade in active">
+                            <div class="form-group spacialSel">
+                                <label class="col-sm-5 padd-10px"> Spatial Selection</label>
+                                <div class="col-sm-7 padd-10px text-right">
+                                    <button class="custBtn">Select Location On Map <i class="fa fa-mouse-pointer" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+
+                            <div id="SpatialReports"></div>
+                            <!--<div class="col-sm-12 contentSec padd-10px">
+                              <div class="form-group searchInput">
+                                <label class="col-sm-5 nopadd"> Asset Group:</label>
+                                <div class="select-style col-sm-7 nopadd">
+                                  <select class="form-control" id="select1">
+                                       <option>Select group</option>
+                                    <option>Roads</option>
+                                    <option>Bridges</option>
+                                    <option>Parks</option>
+                                    <option>Irrigation</option>
+                                  </select>
+                                </div>
+                              </div>
+                              <div class="form-group searchInput">
+                                <label class="col-sm-5 nopadd"> Zone:</label>
+                                <div class="select-style col-sm-7 nopadd">
+                                  <select class="form-control" id="select2">
+                                       <option>Select Zone</option>
+                                    <option>Island</option>
+                                    <option>Beaches</option>
+                                  </select>
+                                </div>
+                              </div>
+                              <div class="form-group searchInput">
+                                <label class="col-sm-5 nopadd"> O&M Contract No:</label>
+                                <div class="select-style col-sm-7 nopadd">
+                                  <select class="form-control" id="select3">
+                                           <option>Select No</option>
+                                    <option>C10-1R</option>
+                                    <option>C10-5R</option>
+                                    <option>R05-1P</option>
+                                  </select>
+                                </div>
+                              </div>
+                              <div class="form-group searchInput">
+                                <label class="col-sm-5 nopadd"> Asset Type:</label>
+                                <div class="select-style col-sm-7 nopadd">
+                                  <select class="form-control multiselect-ui assetTypes" multiple="multiple" id="select4">
+                                       <option>Select Type</option>
+                                    <option>Paved Road</option>
+                                    <option>Traffic Signs</option>
+                                    <option>Footpath</option>
+                                    <option>Irrigation Pipes</option>
+                                    <option>Dual Carriageway</option>
+                                    <option>Single Carriageway</option>
+                                  </select>
+                                </div>
+                              </div>
+                                <div class="col-sm-12 text-center">
+                                <button class="btn searchBtn" type="submit"  id="Submit1"><i class="fa fa-search"></i> Search</button>
+                                </div>
+                                <div class="tableSec">
+                                <div class="table-responsive">
+                              <table class="table table-bordered flipTableInfo-">
+                                <thead>
+                                  <tr>
+                                    <th>Zone Name</th>
+                                    <th>Asset Type</th>
+                                    <th>Asset Sub Type</th>
+                                    <th>Unit</th>
+                                    <th>Quantity</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <td>Abu Dabhi Island</td>
+                                    <td>Paved Road</td>
+                                   <td>Dual Carriageway</td>
+                                    <td>Meters</td>
+                                    <td>2000</td>
+
+                                  </tr>
+                                  <tr>
+                                      <td>Abu Dabhi Island</td>
+                                    <td>Paved Road</td>
+                                   <td>Single Carriageway</td>
+                                    <td>Meters</td>
+                                    <td>3000</td>
+
+                                  </tr>
+                                  <tr>
+                                    <td>Abu Dabhi Island</td>
+                                    <td>Footpath</td>
+                                   <td>Tiled</td>
+                                    <td>Square Meters</td>
+                                    <td>1000</td>
+                                  </tr>
+                                  <tr>
+                                     <td>Abu Dabhi Island</td>
+                                    <td>Footpath</td>
+                                   <td>Paved</td>
+                                    <td>Square Meters</td>
+                                    <td>8000</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Abu Dabhi Island</td>
+                                    <td>Traffic Signs</td>
+                                   <td>Guide</td>
+                                    <td>Count</td>
+                                    <td>100</td>
+
+                                </tr>
+                                     <tr>
+                                    <td>Abu Dabhi Island</td>
+                                    <td>Traffic Signs</td>
+                                   <td></td>
+                                    <td>Count</td>
+                                    <td>150</td>
+
+                                </tr>
+                                  </tbody>
+                              </table>
+                            </div>
+                                </div>
+                            </div>-->
+                        </div>
+                        <div id="repDynTab2" class="individSelSec tab-pane fade">
+                            <div class="form-group spacialSel">
+                                <label class="col-sm-5 padd-10px"> Spatial Selection</label>
+                                <div class="col-sm-7 padd-10px text-right">
+                                    <button class="custBtn">Select Location On Map <i class="fa fa-mouse-pointer" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 contentSec padd-10px">
+                                <div class="form-group searchInput">
+                                    <label class="col-sm-5 nopadd"> Asset Group:</label>
+                                    <div class="select-style col-sm-7 nopadd">
+                                        <select class="form-control" id="SelInputs1">
+                                            <option>Select group</option>
+                                            <option>Roads</option>
+                                            <option>Bridges</option>
+                                            <option>Parks</option>
+                                            <option>Irrigation</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group searchInput">
+                                    <label class="col-sm-5 nopadd"> Zone:</label>
+                                    <div class="select-style col-sm-7 nopadd">
+                                        <select class="form-control" id="SelInputs2">
+                                            <option>Select Zone</option>
+                                            <option>Island</option>
+                                            <option>Beaches</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group searchInput">
+                                    <label class="col-sm-5 nopadd"> O&M Contract No:</label>
+                                    <div class="select-style col-sm-7 nopadd">
+                                        <select class="form-control" id="SelInputs3">
+                                            <option>Select No</option>
+                                            <option>C10-1R</option>
+                                            <option>C10-5R</option>
+                                            <option>R05-1P</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group searchInput">
+                                    <label class="col-sm-5 nopadd"> Asset Type:</label>
+                                    <div class="select-style col-sm-7 nopadd">
+                                        <select class="form-control multiselect-ui assetTypes" multiple="multiple" id="SelInputs4">
+                                            <option>Select Type</option>
+                                            <option>Paved Road</option>
+                                            <option>Traffic Signs</option>
+                                            <option>Footpath</option>
+                                            <option>Irrigation Pipes</option>
+                                            <option>Dual Carriageway</option>
+                                            <option>Single Carriageway</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group searchInput">
+                                    <label class="col-sm-5 nopadd">Fileds In Report:</label>
+                                    <div class="select-style col-sm-7 nopadd">
+                                        <select class="form-control multiselect-ui filedsSelect" multiple="multiple" id="SelInputs5">
+                                            <option>Select Fileds</option>
+                                            <option>Zone Name</option>
+                                            <option>O&M Contract</option>
+                                            <option>Asset Type</option>
+                                            <option>Count</option>
+                                            <option>Length in Meters</option>
+                                            <option>Diameter in mm</option>
+                                            <option>Material</option>
+                                            <option>Condition</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 text-center">
+                                    <button class="btn searchBtn" type="submit" id="Submit2"><i class="fa fa-search"></i> Incidents Report</button>
+                                </div>
+                                <div class="tableSec">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered flipTableInfo-">
+                                            <thead>
+                                                <tr>
+                                                    <th>Zone Name</th>
+                                                    <th>O&M Contract Name</th>
+                                                    <th>Asset Type</th>
+                                                    <th>Count</th>
+                                                    <th>Length in Meters</th>
+                                                    <th>Diameters in mm</th>
+                                                    <th>Material</th>
+                                                    <th>Condition</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Abu Dabhi Island</td>
+                                                    <td>C10-1R</td>
+                                                    <td>Irrigation Pipe</td>
+                                                    <td>2</td>
+                                                    <td>2000</td>
+                                                    <td>200</td>
+                                                    <td>PVC</td>
+                                                    <td>Very Good</td>
+
+                                                </tr>
+                                                <tr>
+                                                    <td>Abu Dabhi Island</td>
+                                                    <td>C10-1R</td>
+                                                    <td>Irrigation Pipe</td>
+                                                    <td>3</td>
+                                                    <td>3000</td>
+                                                    <td>300</td>
+                                                    <td>PVC</td>
+                                                    <td>Good</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Abu Dabhi Island</td>
+                                                    <td>C10-1R</td>
+                                                    <td>Irrigation Pipe</td>
+                                                    <td>5</td>
+                                                    <td>1000</td>
+                                                    <td>600</td>
+                                                    <td>PVC</td>
+                                                    <td>Good</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Abu Dabhi Island</td>
+                                                    <td>C10-1R</td>
+                                                    <td>Irrigation Pipe</td>
+                                                    <td>10</td>
+                                                    <td>8000</td>
+                                                    <td>110</td>
+                                                    <td>PVC</td>
+                                                    <td>Fair</td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="repDynTab3" class="assetSelSec tab-pane fade">
+                            <div class="form-group spacialSel">
+                                <label class="col-sm-5 padd-10px"> Spatial Selection</label>
+                                <div class="col-sm-7 padd-10px text-right">
+                                    <button class="custBtn">Select Location On Map <i class="fa fa-mouse-pointer" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 contentSec padd-10px">
+                                <div class="form-group searchInput">
+                                    <label class="col-sm-5 nopadd"> Asset Group:</label>
+                                    <div class="select-style col-sm-7 nopadd">
+                                        <select class="form-control" id="AssetInput1">
+                                            <option>Select group</option>
+                                            <option>Roads</option>
+                                            <option>Bridges</option>
+                                            <option>Parks</option>
+                                            <option>Irrigation</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group searchInput">
+                                    <label class="col-sm-5 nopadd"> Zone:</label>
+                                    <div class="select-style col-sm-7 nopadd">
+                                        <select class="form-control" id="AssetInput2">
+                                            <option>Select Zone</option>
+                                            <option>Island</option>
+                                            <option>Beaches</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group searchInput">
+                                    <label class="col-sm-5 nopadd"> O&M Contract No:</label>
+                                    <div class="select-style col-sm-7 nopadd">
+                                        <select class="form-control" id="AssetInput3">
+                                            <option>Select No</option>
+                                            <option>C10-1R</option>
+                                            <option>C10-5R</option>
+                                            <option>R05-1P</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group searchInput">
+                                    <label class="col-sm-5 nopadd"> Asset Type:</label>
+                                    <div class="select-style col-sm-7 nopadd">
+                                        <select class="form-control multiselect-ui assetTypes" multiple="multiple" id="AssetInput4">
+                                            <option>Select Type</option>
+                                            <option>Paved Road</option>
+                                            <option>Traffic Signs</option>
+                                            <option>Footpath</option>
+                                            <option>Irrigation Pipes</option>
+                                            <option>Dual Carriageway</option>
+                                            <option>Single Carriageway</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group searchInput">
+                                    <label class="col-sm-5 nopadd">Select Reporting Asset:</label>
+                                    <div class="select-style col-sm-7 nopadd">
+                                        <select class="form-control multiselect-ui filedsSelect" multiple="multiple" id="AssetInput5">
+                                            <option>Select Fileds</option>
+                                            <option>Zone Name</option>
+                                            <option>Asset Type</option>
+                                            <option>Asset Sub Type</option>
+                                            <option>Unit</option>
+                                            <option>Asset Condition</option>
+                                            <option>Quantity</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 text-center">
+                                    <button class="btn searchBtn" type="submit" id="Submit3"><i class="fa fa-search"></i> Search</button>
+                                </div>
+                                <div class="tableSec">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered flipTableInfo-">
+                                            <thead>
+                                                <tr>
+                                                    <th>Zone Name</th>
+                                                    <th>Asset Type</th>
+                                                    <th>Asset Sub Type</th>
+                                                    <th>Unit</th>
+                                                    <th>Asset Condition</th>
+                                                    <th>Quantity</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Abu Dabhi Island</td>
+                                                    <td>Paved road</td>
+                                                    <td>Dual Carriageway</td>
+                                                    <td>Meters</td>
+                                                    <td>Good</td>
+                                                    <td>2000</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Abu Dabhi Island</td>
+                                                    <td>Paved road</td>
+                                                    <td>Dual Carriageway</td>
+                                                    <td>Meters</td>
+                                                    <td>Fair</td>
+                                                    <td>2500</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Abu Dabhi Island</td>
+                                                    <td>Paved road</td>
+                                                    <td>Dual Carriageway</td>
+                                                    <td>Meters</td>
+                                                    <td>Poor</td>
+                                                    <td>2000</td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /#sidebar-wrapper -->
+    <!-- Page Content -->
+    <div id="page-content-wrapper">
+        <div class="logoSec"><a href="Dashboard.html" class="main-logo"><img src="dashboard/images/logo3.png"> </a></div>
+
+        <img src="images/ispeclogo.png" style="position:absolute;bottom:10px;padding-left:10px;height:40px"> 
+        <img src="images/baps.png" style="position:absolute;bottom:10px;right:10px;padding-left:10px;height:60px"> 
+
+        <div class="tabs-left">
+            <ul class="nav nav-tabs">
+
+                <!--<li><a href="#tab4" data-toggle="tab"><i class="fa ci icon-map-plan" aria-hidden="true"></i> Legend</a></li>-->
+                <li><a href="#tab3" data-toggle="tab"><i class="fa ci icon-asset-locator" aria-hidden="true"></i>Tools</a></li>
+                <li><a href="#tab7" data-toggle="tab"><i class="fa ci icon-asset-locator" aria-hidden="true"></i>Bookmarks</a></li>
+                <li><a href="#tab2" data-toggle="tab"><i class="fa ci icon-share-2" aria-hidden="true"></i>Share</a></li>
+                <li><a href="#tab1" data-toggle="tab"><i class="fa ci icon-layers" aria-hidden="true"></i>Layers</a></li>
+                <li><a href="#tab0" data-toggle="tab"><i class="fa ci fa-globe" aria-hidden="true"></i>Basemaps</a></li>
+                <li><a href="#tab5" data-toggle="tab"><i class="fa ci icon-globe-search2" aria-hidden="true"></i>Search</a></li>
+                <li><a href="#tab6" data-toggle="tab"><i class="fa ci icon-globe-search2" aria-hidden="true"></i>Loc. Analysis</a></li>
+
+            </ul>
+
+            <div class="tab-content">
+                <div class="panel panel-info tab-pane" id="tab0">
+                    <div class="panel-heading">
+                        <div class="panel-title pull-left"> BASEMAP GALLERY</div>
+                        <div class="pull-right">
+                            <ul class="options">
+                                <li><a class="closeBtn"><i class="panel-control-icon fa fa-times"></i><span class="control-title"></span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="panel-body content-area searchBody">
+                        <div id="basemapGallery"></div>
+                    </div>
+                </div>
+                <div class="panel panel-info tab-pane left-dyn-tab-content tab7" id="tab7">
+                    <div class="panel-heading">
+                        <div class="panel-title pull-left"> BOOKMARKS </div>
+                        <div class="pull-right">
+                            <ul class="options">
+                                <li><a class="closeBtn"><i class="panel-control-icon fa fa-times"></i><span class="control-title"></span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <span class="overlay" style="display:none;">
+                        <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><br>Loading...
+                    </span>
+                    <div class="panel-body content-area layersBody">
+                        <div class="bookmark-container">
+                            <div id="bookmarks"></div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="panel panel-info tab-pane" id="tab1">
+                    <div class="panel-heading">
+                        <div class="panel-title pull-left"> LAYERS  / LEGEND </div>
+                        <div class="pull-right">
+                            <ul class="options">
+                                <li><a class="closeBtn"><i class="panel-control-icon fa fa-times"></i><span class="control-title"></span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="panel-body content-area layersBody">
+                        <div id="tocWidget"></div>
+
+                    </div>
+                </div>
+                <div class="panel panel-info tab-pane" id="tab2">
+                    <div class="panel-heading">
+                        <div class="panel-title pull-left"> SHARE </div>
+                        <div class="pull-right">
+                            <ul class="options">
+                                <li><a class="closeBtn"><i class="panel-control-icon fa fa-times"></i><span class="control-title"></span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="panel-body content-area shareBody">
+                        <div id="printdiv"></div>
+
+                    </div>
+                </div>
+                <div class="panel panel-info tab-pane" id="tab3">
+                    <div class="panel-heading">
+                        <div class="panel-title pull-left"> TOOLS </div>
+                        <div class="pull-right">
+                            <ul class="options">
+                                <li><a class="closeBtn"><i class="panel-control-icon fa fa-times"></i><span class="control-title"></span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="panel-body content-area toolsBody">
+                        <div class="panel-group" id="toolsAccordion">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#toolsAccordion" href="#acco1" style="font-weight:700;color:green;">Measurement</a>
+                                    </h4>
+                                </div>
+                                <div id="acco1" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <div id="MeasureDiv"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion4" href="#bookmarkThree" aria-expanded="false" aria-controls="bookmarkThree">
+                                            <span aria-hidden="true" style="color:green;font-weight:700">&nbsp;Redlining</span>
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="bookmarkThree" class="panel-collapse collapse" role="tabpanel">
+                                    <div class="panel-body">
+                                        <div>
+                                            <div id="draw_pnldrawTools"></div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-info tab-pane" id="tab4">
+                    <div class="panel-heading">
+                        <div class="panel-title pull-left"> LEGEND </div>
+                        <div class="pull-right">
+                            <ul class="options">
+                                <li><a class="closeBtn"><i class="panel-control-icon fa fa-times"></i><span class="control-title"></span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="panel-body content-area searchBody">
+                        <div id="legendDiv"></div>
+                    </div>
+                </div>
+                <div class="panel panel-info tab-pane" id="tab5">
+                    <div class="panel-heading">
+                        <div class="panel-title pull-left"> Incidents Report </div>
+                        <div class="pull-right">
+                            <ul class="options">
+                                <li><a class="closeBtn"><i class="panel-control-icon fa fa-times"></i><span class="control-title"></span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="panel-body content-area searchBody">
+
+                        <div class="panel-group" id="searchsearchAccordion">
+                            <!--<div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion4" href="#advFilters" aria-expanded="true" aria-controls="advFilters">
+                                            Advanced Filters
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="advFilters" class="panel-collapse collapse in" role="tabpanel">
+                                    <div class="panel-body">
+                                        <div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>-->
+                            <div id="advancedFilter"></div>
+                            <!--<div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion4" href="#spatialser" aria-expanded="true" aria-controls="spatialser">
+                                            Spatial Search
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="spatialser" class="panel-collapse collapse" role="tabpanel">
+                                    <div class="panel-body">
+                                        <div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>-->
+
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-info tab-pane" id="tab6">
+                    <div class="panel-heading">
+                        <div class="panel-title pull-left"> Mapping Analysis </div>
+                        <div class="pull-right">
+                            <ul class="options">
+                                <li><a class="closeBtn"><i class="panel-control-icon fa fa-times"></i><span class="control-title"></span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="panel-body content-area searchBody">
+
+                        <div class="panel-group" id="searchsearchAccordion">
+                            <!--<div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion4" href="#advFilters" aria-expanded="true" aria-controls="advFilters">
+                                            Advanced Filters
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="advFilters" class="panel-collapse collapse in" role="tabpanel">
+                                    <div class="panel-body">
+                                        <div>
+                                            <div id="advancedFilter"></div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>-->
+                            <div id="spatialSearchWidget"></div>
+                            <!--<div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion4" href="#spatialser" aria-expanded="true" aria-controls="spatialser">
+                                            Spatial Search
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="spatialser" class="panel-collapse collapse" role="tabpanel">
+                                    <div class="panel-body">
+                                        <div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>-->
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /LEFT-TABS -->
+            <!-- /tabbable -->
+            <!-- Modal -->
+
+            <div id="scale-bar"></div>
+            <div id="coordinates"></div>
+        </div>
+        <!-- /#page-content-wrapper -->
+
+    </div>
+    <!-- /#wrapper -->
+    <!-- jQuery -->
+    <script src="dashboard/js/jquery.js"></script>
+    <!-- Bootstrap Core JavaScript -->
+    <script src="dashboard/js/jquery-ui.min.js"></script>
+    <script src="dashboard/js/bootstrap.min.js"></script>
+    <script src="dashboard/js/lobipanel.js" type="text/javascript" charset="utf-8"></script>
+    <script src="dashboard/js/bootstrap-multiselect.js"></script>
+    <script src="../emapDPolice/lib/slick/slick.min.js"></script>
+    <script src="/emapDPolice/js/jquery.datetimepicker.js"></script>
+   
+    <!--<script src="dashboard/js/map.js"></script> -->
+    <!--<script src="dashboard/js/arcgis-init.js" type="text/javascript"></script>
+    <script src="dashboard/js/custom-js.js"></script>-->
+
+    <script type="text/javascript">
+        var package_path = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/'));
+        var dojoConfig = {
+            //The location.pathname.replace() logic below may look confusing but all its doing is
+            // enabling us to load the api from a CDN and load local modules from the correct location.
+            locale: location.search.substring(1) === "" ? "en-us" : location.search.substring(1),
+            packages: [{
+                name: "application",
+                location: package_path + '/../emapDPolice/lib/bootstrapmap/js/'
+            },
+            {
+                name: "emap",
+                location: package_path + '/../emapDPolice/lib/emap/'
+            }
+            ],
+
+            parseOnLoad: false
+        };
+    </script>
+    <script src="//js.arcgis.com/3.11/"></script>
+    <script src="/emapDPolice/js/Apps/Dashboard/emapConfig.js"></script>
+    <script src="/emapDPolice/js/Apps/Dashboard/initMap.js"></script>
+
+
+    <script>
+        // Tabs Center Vertically
+        $(document).ready(function () {
+            $(window).resize(function () {
+                $('.tabs-left .nav-tabs').css({
+                    position: 'absolute',
+                    //left: ($(window).width() - $('.tabs-left').outerWidth())/2,
+                    top: ($(window).height() - $('.tabs-left .nav-tabs').outerHeight()) / 2
+                });
+                $('.tabs-left .tab-content').css({
+                    position: 'absolute',
+                    //left: ($(window).width() - $('.tabs-left').outerWidth())/2,
+                    top: ($(window).height() - $('.tabs-left .tab-content').outerHeight()) / 4
+                    // top: ($(window).height() - $('.tabs-left .nav-tabs').outerHeight()) / 5
+                });
+                //		 $('.right-nav').css({
+                //            position:'absolute',
+                //            top: ($(window).height() - $('.right-nav').outerHeight())/2
+                //        });
+            });
+            $(window).resize();
+        });
+
+        $(window).load(function () {
+            // Animate loader off screen
+            $(".loader").delay(2000).fadeOut("slow");;
+        });
+
+
+        //BOOSTRAP DYNAMIC TABS TOGGLE
+        $(".tabs-left .nav-tabs>li>a").click(function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var checkclass = $(this).parent("li").hasClass("active");
+            if (checkclass) {
+                $(this).parent("li").removeClass("active");
+                //var index = $(this).parent("li").index();
+                //$($(this).parent("li").context.attributes["0"].nodeValue).removeClass("active");
+                //$(".tab-content .panel-info").eq(index).removeClass("active");
+                $(".tabs-left .tab-content " + this.hash).removeClass('active');
+            }
+            else {
+                $(this).parent("li").siblings('li.active').removeClass("active");
+                $(this).parent("li").addClass("active");
+                //var index = $(this).parent("li").index();
+                $(".tabs-left .tab-content .panel-info").removeClass("active");
+                //$($(this).parent("li").context.attributes["0"].nodeValue).addClass("active");
+                //$(".tab-content .panel-info").eq(index).addClass("active");
+                $(".tabs-left .tab-content " + this.hash).addClass('active');
+
+            }
+        });
+
+        $(".tabs-left .panel-heading .options .closeBtn").click(function (e) {
+            $(".tabs-left .tab-content .panel-info, .tabs-left .nav-tabs>li").removeClass("active");
+        });
+
+    </script>
+    <script>
+        $(".sideBarMenu").click(function (e) {
+            e.preventDefault();
+            $("#wrapper").toggleClass("toggled");
+            //$("#sidebar-wrapper .tab-pane").removeClass("ui-draggable").css("position","static");
+            if ($("#wrapper").hasClass("toggled")) {
+            }
+            else {
+            }
+        });
+
+        //---------Right Sidbar FLip
+        $(".flipBtn").click(function () {
+            $('.card').toggleClass('flipped');
+        });
+    </script>
+    <script>
+        //Advanced Search Tab
+        $('.multiselect-ui.assetTypes').multiselect({
+            includeSelectAllOption: true,
+            numberDisplayed: 0,
+            nonSelectedText: 'Select Types',
+            enableFiltering: false,
+
+        });
+
+        $('.multiselect-ui.filedsSelect').multiselect({
+            includeSelectAllOption: true,
+            numberDisplayed: 0,
+            nonSelectedText: 'Select Fields',
+            enableFiltering: false,
+
+        });
+    </script>
+    <script>
+        $.datetimepicker.setLocale('en');
+
+        $(document).ready(function () {
+            ///Asset Inventory Form Submit script
+            $("#Submit1").prop('disabled', true);
+            $("#select1,#select2,#select3,#select4").on("change", function () {
+                if ($("#select1").val() != "Select Group" && $("#select2").val() != "Select Zone" && $("#select3").val() != "Select No" && $("#select4").val() != "Select Types" && $("#select4").val() != null) {
+                    $("#Submit1").removeAttr("disabled");
+                }
+            });
+            $("#Submit1").click(function () {
+                $(".sideBarContainer .contentBody .assetInventSelSec .tableSec").addClass("active");
+            });
+        });
+
+
+
+        $(document).ready(function () {
+            $("#Submit2").prop('disabled', true);
+            ///Individual Asset Form Submit script
+            $("#SelInputs1,#SelInputs2,#SelInputs3,#SelInputs4,#SelInputs5").on("change", function () {
+                if ($("#SelInputs1").val() != "Select group" && $("#SelInputs2").val() != "Select Zone" && $("#SelInputs3").val() != "Select No" && $("#SelInputs4").val() != null && $("#SelInputs5").val() != null) {
+                    $("#Submit2").removeAttr("disabled");
+                }
+            });
+            $("#Submit2").click(function () {
+                $(".sideBarContainer .contentBody .individSelSec .tableSec").addClass("active");
+            });
+        });
+
+        $(document).ready(function () {
+            $("#Submit3").prop('disabled', true);
+            //$("#datepicker").datetimepicker().setLocale('en');
+            $('#datepicker').datetimepicker({
+              
+              
+            });
+            ///Individual Asset Form Submit script
+            $("#AssetInput1,#AssetInput2,#AssetInput3,#AssetInput4,#AssetInput5").on("change", function () {
+                if ($("#AssetInput1").val() != "Select group" && $("#AssetInput2").val() != "Select Zone" && $("#AssetInput3").val() != "Select No" && $("#AssetInput4").val() != null && $("#AssetInput5").val() != null) {
+                    $("#Submit3").removeAttr("disabled");
+                }
+            });
+            $("#Submit3").click(function () {
+                $(".sideBarContainer .contentBody .assetSelSec .tableSec").addClass("active");
+            });
+        });
+
+      
+
+
+    </script>
+    <script src="/emapDPolice/lib/select2/select2.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.0/jquery-confirm.min.js"></script>
+    <!-- Modal -->
+    <div class="modal fade popup-box" id="myModal" role="dialog">
+        <div class="modal-dialog modal-lg">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Drone Capturing Images</h4>
+                </div>
+                <div class="modal-body ">
+                    <div class="col-sm-4">
+                        <div class="info">
+                            <p>
+                                <strong>Drone Id</strong><br><span>003918</span>
+                            </p>
+                            <p>
+                                <strong>Location</strong><br><span>25.148398,55.238588</span>
+                            </p>
+                            <p>
+                                <strong>Captured Images</strong><br><span>005</span>
+                            </p>
+
+                            <div class=" battery-icon">
+                                <i class="fa fa-battery-half" aria-hidden="true"></i>   56%
+
+
+                            </div>
+
+
+
+
+
+                        </div>
+
+                    </div>
+                    <div class="col-sm-8">
+                        <div id="myCarousel" class="carousel slide" data-ride="carousel">
+                            <!-- Indicators -->
+                            <!--
+                                <ol class="carousel-indicators">
+                                  <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                                  <li data-target="#myCarousel" data-slide-to="1"></li>
+                                  <li data-target="#myCarousel" data-slide-to="2"></li>
+                                </ol>
+                            -->
+                            <!-- Wrapper for slides -->
+                            <div class="carousel-inner">
+                                <div class="item active">
+                                    <img src="../emapDPolice/images/Drone1.jpg" style="width:100%;" />
+                                </div>
+
+                                <div class="item">
+                                    <img src="../emapDPolice/images/Drone2.jpg" style="width:100%;" />
+                                </div>
+
+                                <div class="item">
+                                    <img src="../emapDPolice/images/Drone3.jpg" style="width:100%;" />
+
+                                </div>
+                            </div>
+
+                            <!-- Left and right controls -->
+                            <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+                                <i class="fa fa-angle-double-left" aria-hidden="true"></i>
+                                <span class="sr-only">Previous</span>
+                            </a>
+                            <a class="right carousel-control" href="#myCarousel" data-slide="next">
+                                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                                <span class="sr-only">Next</span>
+                            </a>
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- /.modal -->
+    <div class="modal fade popup-box" id="ccRecords" role="dialog">
+        <div class="modal-dialog modal-lg">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title"><a onclick="showLiveStrem();" style="color:white" id="hypLiveStream">Live Camera</a> / <a id="hypPlayback" onclick="showPlayback();">PLAYBACK</a></h4>
+                </div>
+                <div class="modal-body cc-videos">
+                    <div class="col-sm-12 video" id="divLiveStream">
+                        <span>
+                           
+                            <iframe width="100%" height="400" src="https://www.youtube.com/embed/vPbQcM4k1Ys"></iframe>
+                        </span>
+                    </div>
+                    <div class="col-sm-12 video hide" id="divDate">
+                        Select Date: <input type="text" id="datepicker" style="color:black">&nbsp;<button onclick="playVedio();" class="btn btn-success">Play</button>
+                    </div>
+                    <div class="col-sm-12 video hide" id="divPlayback1">
+                        <span>
+
+                            <iframe id="myIframe" width="100%" height="400" ></iframe>
+                        </span>
+                    </div>
+                  
+
+                    
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+</body>
+
+</html>

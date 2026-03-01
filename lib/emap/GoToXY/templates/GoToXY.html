@@ -1,0 +1,61 @@
+﻿<div>
+    <div class="form-group">
+        <div>${_i18n.LocatePointLabel}</div>
+        <div>
+            <input type="radio" name="LocatePoint" value="point" data-dojo-attach-point="radPoint" 
+                   data-dojo-attach-event="onclick:onUnitsChange" checked >&nbsp;${_i18n.DegreesLabel}&nbsp;&nbsp;
+            <input type="radio" name="LocatePoint" value="meter" data-dojo-attach-point="radMeter" 
+                   data-dojo-attach-event="onclick:onUnitsChange">&nbsp;${_i18n.MetersLabel}
+        </div>
+    </div>
+    
+    <div role="form" data-dojo-attach-point="DegreesInputForm" >
+        <div class=" form-group">
+            <div> ${_i18n.LongitudeLabel}&nbsp;(49.1738 - 59.6476)</div>
+            <div>
+                <input type="text" class="form-control input-sm" data-dojo-attach-point="longitude"
+                       maxlength="12" />
+            </div>
+        </div>
+        <div class="form-group">
+            <div>${_i18n.LattitudeLabel}&nbsp;(19.2723 - 29.5725)</div>
+            <div>
+                <input type="text" class="form-control input-sm" data-dojo-attach-point="lat"
+                       maxlength="12" />
+            </div>
+        </div>
+    </div>
+    <div role="form" data-dojo-attach-point="MetersInputForm" style="display: none">
+        <div class="form-group">
+            <div>${_i18n.XLabel} (5474002.37 - 6639940.45)</div>
+            <div>
+                <input type="text" class="form-control input-sm" data-dojo-attach-point="xcoordinate"
+                       maxlength="12" />
+            </div>
+        </div>
+        <div class="form-group">
+            <div>${_i18n.YLabel} (2187021.21 - 3448716.21)</div>
+            <div>
+                <input type="text" class="form-control input-sm" data-dojo-attach-point="ycoordinate"
+                       maxlength="12" />
+            </div>
+        </div>
+    </div>
+    <div class="form-group" style="text-align:right">
+        <div>
+            <button type="button" data-dojo-attach-point="gotoPoint" class="btn btn-success"
+                    data-dojo-attach-event="onclick:addPointToMap" style="width:100px;">
+                ${_i18n.ZoomToButtonLabel}
+            </button>
+            <button data-dojo-attach-point="clear" data-dojo-attach-event="onclick:btnresetCoordinates" data-dojo-type="dijit/form/Button" type="button" class="btn btn-warning">
+                ${_i18n.ClearButtonLabel}
+            </button>
+          
+        </div>
+
+    </div>
+
+</div>
+
+
+

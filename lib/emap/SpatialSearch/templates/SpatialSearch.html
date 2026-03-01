@@ -1,0 +1,87 @@
+﻿
+<div>
+    <div class="form-group" style="font-family:'Open sans',sans-serif;font-size:12px;font-style:normal;color:navy;font-weight:600">
+        <i class="fa fa-circle-o" style="font-size:16px;color:green;line-height:1.6" data-dojo-attach-point="radPV" data-dojo-attach-event="onclick:findNearestPoliceVehicles" ></i>&nbsp;Find nearest police vehicles<br/>
+        <i class="fa fa-circle-o" style="font-size:16px;color:green;line-height:1.6" data-dojo-attach-point="radIncidents"  data-dojo-attach-event="onclick:findNearestIncidents" ></i>&nbsp;Find nearest incidents<br />
+        <i class="fa fa-circle-o" style="font-size:16px;color:green;line-height:1.6" data-dojo-attach-point="radCameras"   data-dojo-attach-event="onclick:findNearestPoliceCameras" ></i>&nbsp;Find nearest cameras<br />
+        <i class="fa fa-circle-o" style="font-size:16px;color:green;line-height:1.6" data-dojo-attach-point="radDrones"   data-dojo-attach-event="onclick:findNearestPolicedrones" ></i>&nbsp;Find nearest drones<br />
+    </div>
+    <div class="form-group hide">
+        <div>${_i18n.MapServiceLabel}:</div>
+        <div>
+            <select name="MapService" data-dojo-attach-point="selectMapServ" style="width: 100%;" data-dojo-attach-event="onchange:getLayerNames"
+                    class="form-control AdvancedSelectClass">
+               
+            </select>
+        </div>
+    </div>
+    <div class="form-group hide">
+        <div>${_i18n.LayerLabel}:</div>
+        <div>
+            <select name="Layer" data-dojo-attach-point="selectLayer" style="width: 100%;" class="form-control AdvancedSelectClass" data-dojo-attach-event="onchange:getFieldNames">
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group hide">
+        <div>${_i18n.FieldLabel}:</div>
+        <div>
+            <select name="Fields" data-dojo-attach-point="selectField" style="width: 100%;" class="form-control AdvancedSelectClass">
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group hide">
+        <div style="text-align:right">
+            <button type="button" class="btn btn-warning" data-dojo-attach-event="onclick:_btnReset" style="text-align:center;font-size:11px;">${_i18n.ResetLabel}</button>
+        </div>
+    </div>
+
+    <div class="col-sm-12">
+        <div style="color:navy;font-weight:600">${_i18n.GeometryLabel}:</div>
+        <!--<span class="draw-tool-btn drawpoint hide" data-dojo-attach-event="onClick:drawPoint" data-dojo-attach-point="imgPoint" title="${_i18n.PointLabel}"><i class="drawpoint-img"></i></span>
+        <span class="draw-tool-btn drawPolygon hide" data-dojo-attach-event="onClick:drawPolygon" data-dojo-attach-point="imgPolygon" title="${_i18n.PolygonLabel}"><i class="drawPolygon-img"></i></span>
+        <span class="draw-tool-btn drawPolyLine hide" data-dojo-attach-event="onClick:drawPolyLine" data-dojo-attach-point="imgPolyline" title="${_i18n.PolylineBufferLabel}"><i class="drawPolyLine-img"></i></span>-->
+        <div class="col-sm-2 xp-3px text-center">
+            <span style="width:40px;background-color:gray" class="draw-tool-btn drawPointBuffer"  data-dojo-attach-event="onClick:drawPointWithBuffer" data-dojo-attach-point="imgPointBuffer" title="${_i18n.PointBufferLabel}"><i class="drawbufferPoint-img"></i></span>
+        </div>
+        <div class="col-sm-2 xp-3px text-center">
+            <span style="width:40px;" class="draw-tool-btn drawPointBuffer" data-dojo-attach-event="onClick:drawPolygonWithBuffer" data-dojo-attach-point="imgPolygonBuffer" title="${_i18n.PolygonBuffterLabel}"><i class="drawbufferPolygon-img"></i></span>
+        </div>
+           
+        </div>
+    <br />
+    <div class="form-group" id="divBuffer" style="display: block; margin-top: 10px;">
+
+        <!--<div class="form-group">-->
+            <input type="hidden" id="pbufferSpatialReference" size="5" value="32612" />
+            ${_i18n.DistanceLabel}:<br />
+            <div class="buffer-para">
+                <div>
+                    <input type="text" data-dojo-attach-point="pdistance" size="5" value="1" style="width:60px;display:inline-block;" class="form-control" maxlength="3" />
+                    <select data-dojo-attach-point="punit" style="width:125px;display:inline-block;" class="form-control">
+                        <option value="UNIT_STATUTE_MILE">Miles</option>
+                        <option value="UNIT_FOOT">Feet</option>
+                        <option value="UNIT_KILOMETER" selected="selected">Kilometers</option>
+                        <option value="UNIT_METER">Meters</option>
+                        <option value="UNIT_NAUTICAL_MILE">Nautical Miles</option>
+                        <option value="UNIT_US_NAUTICAL_MILE">US Nautical Miles</option>
+                        <option value="UNIT_DEGREE">Degrees</option>
+                    </select>
+                </div>
+            </div>
+        <!--</div>-->
+    </div>
+    <div class="clear"></div>
+    <div class="form-group" align="right">
+        <button class="btn btn-warning" type="button" data-dojo-attach-event="onclick:clearGraphics" style="text-align:center;font-size:11px;">
+            ${_i18n.ClearLabel}
+        </button>
+    </div>
+
+    <div class="hide">
+        <span class="btn btn-success" data-dojo-attach-event="onClick:mapClick"><b>Find Nearest Police Vehicles: </b><i class="fa fa-mouse-pointer"></i></span>&nbsp;
+
+        <span class="draw-tool-btn identifyBtn btn-success"  title="identify"  ></span>
+    </div>
+</div>

@@ -1,0 +1,142 @@
+.layerControlDijit .vectorLayerContainer {
+
+}
+.left-dyn-tab-content.tab1 .layerControlTable {
+    border-bottom: 1px solid #aaa;
+    height: 24px;
+    margin-bottom: 7px;
+}
+
+.layerControlDijit .vectorLabelContainer {
+    
+}
+
+.layerControlDijit .overlayLayerContainer {
+
+}
+
+.layerControlDijit .overlayLabelContainer {
+    padding-bottom: 4px;
+}
+
+.layerControlDijit .layerControl {
+    padding-bottom: 6px;
+}
+
+.layerControlDijit .layerControlExpand {
+    border-bottom: solid 0px #DDD;
+}
+
+
+.layerControlDijit .layerControlTable {
+    width: 100%;
+    border-bottom: solid 1px #DDD;
+    padding-bottom:3px;
+}
+
+.layerControlDijit .layerControlTable tr {
+    vertical-align: middle;
+}
+
+.layerControlDijit .layerControlTable td {
+    padding: 4px;
+}
+
+.layerControlDijit .layerControlTableExpand {
+    cursor: pointer;
+    width: 18px;
+    height: 15px;
+    line-height: 15px;
+}
+
+.layerControlDijit .layerControlTableCheck {
+    cursor: pointer;
+    width: 19px;
+    height: 16px;
+    line-height: 16px;
+}
+
+.layerControlDijit .layerControlTableLabel {
+    font-size: 12px;
+    height: 16px;
+    line-height: 16px;
+}
+
+.layerControlDijit .layerControlTableUpdate {
+    width: 21px;
+    height: 16px;
+    line-height: 16px;
+    text-align: center;
+}
+
+.layerControlDijit .layerControlIndent {
+    padding-left: 22px;
+}
+
+.layerControlDijit .layerControlIcon {
+    font-size: 17px;
+}
+
+.layerControlDijit .layerControlUpdateIcon {
+    font-size: 12px
+}
+
+.layerControlDijit .layerControlCheckIconOutScale {
+    color: #BBB;
+}
+.dijitMenuTable {
+    background-color: lightblue;
+}
+.dijitMenuItemLabel {
+    font-size: 12px;
+    padding: 5px;
+    font-weight:normal;
+}
+.dijitMenuSeparator{
+    display:none;
+}
+.layerControlIndent > div {
+    margin: 5px 0;
+}
+.layerControlDijit .layerControlClick {
+    cursor: pointer;
+    /*color: #b9ccd8;*/
+    font-weight: normal;
+    text-decoration: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    color:navy;
+    font-weight:600
+}
+
+.layerControlDijit .layerControlClick:hover {
+    text-decoration: underline;
+}
+
+.layerControlDijit .layerControlLegendTable tr {
+    vertical-align: middle;
+}
+
+.layerControlDijit .layerControlLegendImage > img {
+    border: none;
+    padding: 0;
+}
+
+.layerControlDijit .layerControlLegendLabel {
+    padding: 0 0 0 4px;
+}
+
+/* temp esri/Legend overrides */
+.layerControlDijit .esriLegendService td {
+    padding: 0;
+}
+
+.layerControlDijit .esriLegendGroupLayer, .layerControlDijit .esriLegendLayerLabel {
+    padding: 0;
+}
+
+.layerControlDijit .esriLegendServiceLabel {
+    display: none;
+}

@@ -1,0 +1,7 @@
+﻿OBJECTID,Incident_Type,Incident_Date,Descreption,Incident_ID,Juridiction,Nearest_Patrol,Report,Status,Time
+16,Robbery ,1542672000000,stealing from another person by the use of physical force or by putting the victim in fear of death or injury. ,INC017,Al Quoz,DPC005,<a href='https://gis2.smartgeoapps.com/AIFN-0007-2013.pdf'>AIFN-0007-2013</a>,Resolved,LateNight
+17,Money Laundering,1542585600000,Money laundering occurs when someone attempts to conceal or disguise the nature location, source, ownership, or control of proceeds of illegal actions.,INC018,Al Quoz,DPC005,<a href='https://gis2.smartgeoapps.com/AIFN-0007-2013.pdf'>AIFN-0007-2013</a>,Resolved,LateNight
+18,Drugs ,1542499200000,HorrificIncludes offences related to possession supply and production Collision,INC019,Al Quoz,DPC005,<a href='https://gis2.smartgeoapps.com/AIFN-0007-2013.pdf'>AIFN-0007-2013</a>,Resolved,LateNight
+19,Fire ,1541808000000,Fire accident indsde a building. High Flames covering around. ,INC020,Al Quoz,DPC005,<a href='https://gis2.smartgeoapps.com/AIFN-0007-2013.pdf'>AIFN-0007-2013</a>,Resolved,LateNight
+20,Traffic,1541721600000,Accident at ,INC021,Al Quoz,DPC010,<a href='https://gis2.smartgeoapps.com/AIFN-0007-2013.pdf'>AIFN-0007-2013</a>,Resolved,LateNight
+21,Theft,1541635200000,Includes crimes that involve theft directly from the victim (including handbag wallet, cash, mobile phones) but without the use or threat of physical force,INC022,Al Quoz,DPC006,<a href='https://gis2.smartgeoapps.com/AIFN-0007-2013.pdf'>AIFN-0007-2013</a>,Resolved,LateNight

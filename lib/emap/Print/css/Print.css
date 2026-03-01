@@ -1,0 +1,81 @@
+.emap_PrintDijit {
+    width: 100%;
+}
+
+.emap_PrintDijit .printResult {
+    /*border: 1px solid #CCCCCC;*/
+    height: 28px;
+    margin-bottom: 3px;
+    width: 100%;
+}
+
+.emap_PrintDijit .printResult .printResultTable {
+    width: 100%;
+}
+
+.emap_PrintDijit .printResult .bold {
+    font-weight: bold;
+}
+
+.emap_PrintDijit .printResultError {
+    font-weight: bold;
+    color: red;
+}
+
+.emap_PrintDijit .printResultHover table:hover {
+    background-color: #D4E7F8;
+    cursor: pointer;
+}
+
+.emap_PrintDijit .buttonActionBar {
+    /*background-color: #F2F2F2;
+    border: 1px solid #CDCDCD;*/
+    padding: 3px 0px 2px 0px;
+    text-align: right;
+    width: 100%;
+}
+
+.emap_PrintDijit .formContainer {
+    /*border: 1px solid #bbb;*/
+    margin-bottom: -1px;
+    width: 100%;
+}
+
+.emap_PrintDijit .resultsContainer {
+    width: 100%;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.emap_PrintDijit .printIcon {
+    background-image: url(../images/print.png);
+    width: 16px;
+    height: 16px;
+}
+
+.emap_PrintDijit .clearIcon {
+    background-image: url(../images/clear.png);
+    width: 16px;
+    height: 16px;
+}
+
+.emap_PrintDijit .settingsIcon {
+    background-image: url(../images/settings.png);
+    width: 16px;
+    height: 16px;
+}
+.printResultTable TD
+{
+    text-align:left;
+    
+}
+.emap_PrintDijit .formContainer table
+{
+    border-collapse: separate;
+    border-spacing: 5px; /* cellspacing */
+    *border-collapse: expression('separate', cellSpacing = '10px');
+}
+.emap_PrintDijit .formContainer table td
+{
+   padding:5px;
+}

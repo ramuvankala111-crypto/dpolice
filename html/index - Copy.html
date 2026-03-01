@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, shrink-to-fit=no, initial-scale=1">
+<meta name="description" content="">
+<meta name="author" content="">
+<title>ADFCA Dashboard</title>
+
+<!-- Bootstrap Core CSS -->
+<link href="../dashboard/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../dashboard/css/font-awesome.min.css">
+<!-- Custom CSS -->
+<link href="../dashboard/css/style.css" rel="stylesheet">
+<link rel="stylesheet" href="../dashboard/css/esri.css">
+<link href="../dashboard/css/jquery-ui.css" rel="stylesheet">
+<link rel="icon" href="../dashboard/images/logoico.ico" type="image/x-icon">
+<link rel="shortcut icon" href="../dashboard/images/logoico.ico" type="image/x-icon" />
+<link href="../dashboard/css/custom-icons.css" rel="stylesheet">
+</head>
+
+<body>
+<div class="loader"><img src="../dashboard/images/loader-bg.png">
+  <div class="logo-loader"></div>
+</div>
+<div id="wrapper" class="toggled"> 
+
+  <!-- Page Content -->
+  <div id="page-content-wrapper">
+    <div id="map"></div>
+
+    
+    
+   
+  </div>
+  <!-- /#page-content-wrapper --> 
+  
+</div>
+<!-- /#wrapper --> 
+
+<!-- jQuery --> 
+    <script src="../dashboard/js/jquery.js"></script> 
+
+<!-- Bootstrap Core JavaScript --> 
+
+<script src="../dashboard/js/jquery-ui.min.js"></script> 
+<script src="../dashboard/js/bootstrap.min.js"></script> 
+    <script src="../dashboard/js/lobipanel.js" type="text/javascript" charset="utf-8"></script> 
+<script src="../dashboard/js/bootstrap-multiselect.js"></script> 
+<!--<script src="../dashboard/js/map.js"></script> --> 
+
+<!--<script src="../dashboard/js/arcgis-init.js" type="text/javascript"></script>--> 
+<script src="../dashboard/js/custom-js.js"></script> 
+    <script type="text/javascript">
+        var package_path = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/'));
+        var dojoConfig = {
+            //The location.pathname.replace() logic below may look confusing but all its doing is
+            // enabling us to load the api from a CDN and load local modules from the correct location.
+            locale: location.search.substring(1) === "" ? "en-us" : location.search.substring(1),
+            packages: [{
+                name: "application",
+                location: package_path + '/../lib/bootstrapmap/js/'
+            },
+            {
+                name: "emap",
+                location: package_path + '/../lib/emap/'
+            }
+            ],
+
+            parseOnLoad: false
+        };
+    </script>
+    <script src="//js.arcgis.com/3.11/"></script>
+    <script src="../js/Apps/Dashboard/emapConfig.js"></script>
+    <script src="../js/Apps/Dashboard/initMap.js"></script>
+<!--<script>
+	
+	require(["esri/map", "esri/dijit/Scalebar",  "esri/geometry/webMercatorUtils", "dojo/dom", "dojo/domReady!"], function(Map, Scalebar, webMercatorUtils, dom) {
+  var map = new Map("viewDiv", {
+    center: [-117.1752279, 32.7121905],
+    zoom: 12,
+	  logo: false,
+    basemap: "streets"	  
+  });
+		var scalebar = new Scalebar({
+          map: map,      
+          scalebarUnit: "dual"
+        });
+		 require(["dojo/ready", "esri/map", "dojo/on"], function (ready, Map, on) {
+		 on(map, "load", function (evt) {
+			 showScale();
+			 map.on("mouse-move", showCoordinates);
+                map.on("mouse-drag", showCoordinates);
+		 });
+			   });
+		 function showCoordinates(evt) {
+            //the map is in web mercator but display coordinates in geographic (lat, long)
+            var mp = webMercatorUtils.webMercatorToGeographic(evt.mapPoint);
+            //display mouse coordinates
+            dom.byId("coordinates").innerHTML = "<span style='color:navy'>Longitude:&nbsp;</span> " + evt.mapPoint.x.toFixed(6) + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style='color:navy'>Latitude:&nbsp;</span> " + evt.mapPoint.y.toFixed(6);
+        }
+		function showScale() {
+            require(["esri/geometry/scaleUtils"
+            ], function (scaleUtils) {
+                var scale = scaleUtils.getScale(map);
+                // dom.byId("scale").innerHTML = "<span style='color:navy'>" + i18n.ScaleLabel + ":</span>&nbsp; 1:" + Math.round(scale);
+                dom.byId("scale-bar").innerHTML = "<span style='color:navy'>Scale: </span>&nbsp; 1:" + Math.round(scale);
+            });
+        }			 
+});
+  </script>--> 
+<script>
+	// Tabs Center Vertically
+$(document).ready(function (){
+    $(window).resize(function (){
+        $('.tabs-left .nav-tabs').css({
+            position:'absolute',
+            //left: ($(window).width() - $('.tabs-left').outerWidth())/2,
+            top: ($(window).height() - $('.tabs-left .nav-tabs').outerHeight())/2
+        });
+		$('.tabs-left .tab-content').css({
+            position:'absolute',
+            //left: ($(window).width() - $('.tabs-left').outerWidth())/2,
+            top: ($(window).height() - $('.tabs-left .tab-content').outerHeight())/2
+        });
+//		 $('.right-nav').css({
+//            position:'absolute',
+//            top: ($(window).height() - $('.right-nav').outerHeight())/2
+//        });
+    });
+    $(window).resize();
+});
+	$(window).load(function() {
+		// Animate loader off screen
+		$(".loader").delay(2000).fadeOut("slow");;
+	});
+	//Boostrap synamic tabs toggle 
+	$(".tabs-left .nav-tabs>li>a").click(function (e) {					
+		  e.preventDefault();
+		  e.stopPropagation();   
+		var checkclass = $(this).parent("li").hasClass("active");
+		if(checkclass)
+		{			
+		$(this).parent("li").removeClass("active");       
+        var index = $(this).parent("li").index();
+			//$($(this).parent("li").context.attributes["0"].nodeValue).removeClass("active");  
+			$(".tab-content .panel-info").eq(index).removeClass("active");
+		}
+		else
+		{
+       $(this).parent("li").siblings('li.active').removeClass("active");
+        $(this).parent("li").addClass("active");
+        var index = $(this).parent("li").index();
+        $(".tab-content .panel-info").removeClass("active");			
+			//$($(this).parent("li").context.attributes["0"].nodeValue).addClass("active");	
+			$(".tab-content .panel-info").eq(index).addClass("active");
+	    }										
+	});
+
+	  $(".tabs-left .panel-heading .options .closeBtn").click(function(e) {
+		
+		   $(".tabs-left .tab-content .panel-info, .tabs-left .nav-tabs>li").removeClass("active");
+		  
+	  });
+
+</script> 
+<script>
+		   $(".sideBarMenu").click(function(e) {
+       e.preventDefault();	   
+    $("#wrapper").toggleClass("toggled");
+	   //$("#sidebar-wrapper .tab-pane").removeClass("ui-draggable").css("position","static");
+if($("#wrapper").hasClass("toggled")){
+}
+else
+{			
+}							
+   });
+		
+//---------Right Sidbar FLip
+		$(".flipBtn").click(function() {
+    $('.card').toggleClass('flipped');
+});
+</script>
+		<script>
+ WebFontConfig = {
+ google: 
+{families: ["Open Sans","Varela Round",]},active: function() { 
+ DrawTheChart(ChartData,ChartOptions,"chart-01","Pie")}
+};
+		</script>
+		<script asyn src="https://livegap.com/charts/js/webfont.js">
+		</script><script src="https://livegap.com/charts/js/Chart.min.js"></script>
+		<script>
+function DrawTheChart(ChartData,ChartOptions,ChartId,ChartType){
+eval('var myLine = new Chart(document.getElementById(ChartId).getContext("2d")).'+ChartType+'(ChartData,ChartOptions);document.getElementById(ChartId).getContext("2d").stroke();')
+}
+		</script>
+		
+		<script> function MoreChartOptions(){} var ChartData = [{value :65,
+color:'rgba(52,152,219,1)',title:'January'},{value :8,color:'rgba(46,204,113,1)',title:'February'},{value :90,color:'rgba(155,89,182,1)',title:'March'},{value :81,color:'rgba(241,196,15,1)',title:'April'},];ChartOptions= {decimalSeparator:".",thousandSeparator:",",spaceLeft:12,spaceRight:12,spaceTop:12,spaceBottom:12,scaleLabel:"<%=value+''%>",yAxisMinimumInterval:'none',scaleShowLabels:true,scaleShowLine:true,scaleLineStyle:"solid",scaleLineWidth:1,scaleLineColor:"rgba(0,0,0,0.6)",scaleOverlay :false,scaleOverride :false,scaleSteps:10,scaleStepWidth:10,scaleStartValue:0,inGraphDataShow:true,inGraphDataTmpl:'<%=v2%>',inGraphDataFontFamily:"'Open Sans'",inGraphDataFontStyle:"normal bold",inGraphDataFontColor:"rgba(5,5,5,0.84)",inGraphDataFontSize:14,inGraphDataPaddingX:0,inGraphDataPaddingY:-5,inGraphDataAlign:"center",inGraphDataVAlign:"middle",inGraphDataXPosition:2,inGraphDataYPosition:3,inGraphDataAnglePosition:2,inGraphDataRadiusPosition:2,inGraphDataRotate:0,inGraphDataPaddingAngle:0,inGraphDataPaddingRadius:19, inGraphDataBorders:false,inGraphDataBordersXSpace:1,inGraphDataBordersYSpace:1,inGraphDataBordersWidth:1,inGraphDataBordersStyle:"solid",inGraphDataBordersColor:"rgba(0,0,0,1)",legend:true,maxLegendCols:1,legendBlockSize:18,legendFillColor:'rgba(255,255,255,0.00)',legendColorIndicatorStrokeWidth:1,legendPosX:4,legendPosY:-2,legendXPadding:0,legendYPadding:0,legendBorders:false,legendBordersWidth:1,legendBordersStyle:"solid",legendBordersColors:"rgba(102,102,102,1)",legendBordersSpaceBefore:5,legendBordersSpaceLeft:5,legendBordersSpaceRight:5,legendBordersSpaceAfter:5,legendSpaceBeforeText:5,legendSpaceLeftText:5,legendSpaceRightText:5,legendSpaceAfterText:5,legendSpaceBetweenBoxAndText:5,legendSpaceBetweenTextHorizontal:10,legendSpaceBetweenTextVertical:12,legendFontFamily:"Open Sans",legendFontStyle:"normal normal",legendFontColor:"rgba(255,255,255,1.00)",legendFontSize:12,showYAxisMin:false,rotateLabels:"smart",xAxisBottom:true,yAxisLeft:true,yAxisRight:false,scaleFontFamily:"Open Sans",scaleFontStyle:"normal normal",scaleFontColor:"rgba(0,0,0,1)",scaleFontSize:12,pointLabelFontFamily:"'Open Sans'",pointLabelFontStyle:"normal normal",pointLabelFontColor:"rgba(102,102,102,1)",pointLabelFontSize:12,angleShowLineOut:true,angleLineStyle:"solid",angleLineWidth:1,angleLineColor:"rgba(0,0,0,0.1)",percentageInnerCutout:50,scaleShowGridLines:true,scaleGridLineStyle:"solid",scaleGridLineWidth:1,scaleGridLineColor:"rgba(0,0,0,0.1)",scaleXGridLinesStep:1,scaleYGridLinesStep:3,segmentShowStroke:true,segmentStrokeStyle:"solid",segmentStrokeWidth:2,segmentStrokeColor:"rgba(255,255,255,1.00)",datasetStroke:true,datasetFill : true,datasetStrokeStyle:"solid",datasetStrokeWidth:2,bezierCurve:true,bezierCurveTension :0.4,pointDotStrokeStyle:"solid",pointDotStrokeWidth : 1,pointDotRadius : 3,pointDot : true,scaleTickSizeBottom:5,scaleTickSizeTop:5,scaleTickSizeLeft:5,scaleTickSizeRight:5,barShowStroke : false,barBorderRadius:0,barStrokeStyle:"solid",barStrokeWidth:1,barValueSpacing:15,barDatasetSpacing:0,scaleShowLabelBackdrop :true,scaleBackdropColor:'rgba(255,255,255,0.75)',scaleBackdropPaddingX :2,scaleBackdropPaddingY :2,animation : true,onAnimationComplete : function(){MoreChartOptions()}};
+ DrawTheChart(ChartData,ChartOptions,"chart-01","Pie");</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+.emap_DrawDijit {
+}
+.tool-select-btn{
+
+    background:#ffd800; /* Old browsers */
+/* IE9 SVG, needs conditional override of 'filter' to 'none' */
+background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmZlOCIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjMzJSIgc3RvcC1jb2xvcj0iI2UzZjVhYiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNiN2RmMmQiIHN0b3Atb3BhY2l0eT0iMSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+background: -moz-linear-gradient(top,  #ffd800 0%, #e3f5ab 33%, #b7df2d 100%); /* FF3.6+ */
+background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#f8ffe8), color-stop(33%,#e3f5ab), color-stop(100%,#b7df2d)); /* Chrome,Safari4+ */
+background: -webkit-linear-gradient(top,  #ffd800 0%,#e3f5ab 33%,#b7df2d 100%); /* Chrome10+,Safari5.1+ */
+background: -o-linear-gradient(top,  #ffd800 0%,#e3f5ab 33%,#b7df2d 100%); /* Opera 11.10+ */
+background: -ms-linear-gradient(top,  #ffd800 0%,#e3f5ab 33%,#b7df2d 100%); /* IE10+ */
+background: linear-gradient(to bottom,  #ffd800 0%,#e3f5ab 33%,#b7df2d 100%); /* W3C */
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffd800', endColorstr='#b7df2d',GradientType=0 ); /* IE6-8 */
+border: 1px solid #82A117;
+margin:5px;
+}
+
+.emap_DrawDijit .polyIcon {
+    background-image: url(../images/toolbar_icons.png);
+    background-position: -68px 0;
+    width: 16px;
+    height: 16px;
+}
+
+.emap_DrawDijit .pointIcon {
+    background-image: url(../images/toolbar_icons.png);
+    background-position: 0px 0;
+    width: 16px;
+    height: 16px;
+    text-align:center;
+    vertical-align:middle;
+}
+.map .tooltip
+{
+    width:auto!important;
+    /*display:block!important*/
+}
+.emap_DrawDijit .circleDrawIcon {
+    background-image: url(../images/toolbar_icons.png);
+    background-position: -390px 0;
+    width: 16px;
+    height: 16px;
+}
+
+.emap_DrawDijit .lineIcon {
+    background-image: url(../images/line.png);
+    background-position: center;
+    width: 16px;
+    height: 16px;
+}
+
+.emap_DrawDijit .freehandDrawIcon {
+    background-image: url(../images/toolbar_icons.png);
+    background-position: -102px 0;
+    width: 16px;
+    height: 16px;
+}
+.emap_DrawDijit .freehandPolygonIcon
+{
+    
+         background-image: url(../images/freehandpolygon.png);
+         background-position:center;
+    
+    width: 16px;
+    height: 16px;
+}
+.emap_DrawDijit .polylineDrawIcon {
+     background-image: url(../images/toolbar_icons.png);
+    background-position: -34px 0;
+    width: 16px;
+    height: 16px;
+}
+
+
+.emap_DrawDijit .clearIcon {
+    background-image: url(../images/clear.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+.emap_DrawDijit .multipointIcon {
+    background-image: url(../images/multipoint.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+.emap_DrawDijit .arrowIcon {
+    background-image: url(../images/arrow.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+.emap_DrawDijit .triangleIcon {
+    background-image: url(../images/triangle.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+.emap_DrawDijit .rectIcon {
+    background-image: url(../images/rectangle.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+
+.emap_DrawDijit .ellipseIcon {
+    background-image: url(../images/ellipse.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+.emap_DrawDijit .TextIcon {
+    background-image: url(../images/text.png);
+    background-position:center;
+    width: 16px;
+    height: 16px;
+}
+
+
+.emap_DrawDijit .formContainer {
+    /*border: 1px solid #bbb;*/
+    margin-bottom: -1px;
+    width: 100%;
+}
+
+.emap_DrawDijit .buttonActionBar {
+    /*background-color: #F2F2F2;
+    border: 1px solid #CDCDCD;*/
+    padding: 3px 0px 2px 0px;
+    text-align: right;
+    width: 100%;
+}
+.tooltip
+{
+    filter:auto;
+    opacity:1;
+}

@@ -1,0 +1,219 @@
+.modal-backdrop
+{
+    position:relative!important;
+}
+p{
+    color:navy;
+    font-weight:600;
+    font-family:'Open Sans',sans-serif
+}
+
+
+.bookmark-container {
+    padding: 10px 20px 0;
+}
+
+#bookmark-window .bookmark-slider {
+    text-align: center;
+}
+
+.bookmark-container .slider {
+    width: 50%;
+    margin: 100px auto;
+}
+
+.bookmark-container .slick-slide {
+    margin: 0px 15px;
+    text-align: center;
+}
+
+.slick-slide img {
+    width: 100%;
+}
+
+.slick-prev:before,
+.slick-next:before {
+    color: black;
+}
+/*.tab7{
+    position:relative;
+}
+.tab7 .header {
+    position:absolute;
+    right:10px;
+    top:10px;
+    padding-right: 0;
+}
+.tab7 .header{
+    background:transparent;
+        position: absolute;
+    right: 0;
+    top: 0px;
+    z-index: 9;
+}
+.tab7 .header > label{
+    display:none;
+}
+.tab7 .header a{
+    color:#2380ff!important;
+        line-height: 12px;
+    display: inline-block;
+}
+    */
+/*.tab7 .header {
+    display: none;
+}
+
+.tab7 .slick-dots {
+    display: none !important;
+}*/
+
+.slick-prev.slick-arrow {
+    background: transparent none repeat scroll 0 0;
+    border: 0 none;
+    color: transparent;
+    height: 20px;
+    padding: 0;
+    position: absolute;
+    right: 100%;
+    top: 47%;
+    width: 30px;
+}
+
+.slick-next.slick-arrow {
+    background: transparent none repeat scroll 0 0;
+    border: 0 none;
+    color: transparent;
+    height: 20px;
+    padding: 0;
+    position: absolute;
+    left: 100%;
+    top: 47%;
+    width: 30px;
+}
+
+.slick-prev.slick-arrow::before {
+    -background: #fff none repeat scroll 0 0;
+    content: "\f053";
+    font-family: FontAwesome;
+    color: #2380ff ;
+    font-size: 18px;
+    height: 25px;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 30px;
+}
+
+.slick-next.slick-arrow::before {
+    -background: #fff none repeat scroll 0 0;
+    content: "\f054";
+    font-family: FontAwesome;
+    color: #2380ff ;
+    height: 25px;
+    left: 0;
+    position: absolute;
+    top: 0;
+    font-size: 18px;
+    width: 30px;
+}
+
+.add-bookmark:hover {
+    cursor: pointer;
+}
+
+.modal {
+    z-index: 9999;
+}
+
+#bookmark-window .modal-header {
+    background: #008755 none repeat scroll 0 0;
+    border-bottom: 1px solid #e5e5e5;
+    color: #fff;
+    padding: 5px 10px;
+}
+
+    #bookmark-window .modal-header .modal-title {
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+#bookmark-window #desc {
+    height: 45px;
+}
+
+.slick-slide img {
+   height: 115px;
+    width: 175px;
+    outline: none;
+    transition: all 0.1s linear 0.1s;
+}
+
+    .slick-slide img:hover, .slick-slide.active img{
+        border: 3px solid #2380ff ;
+        transition: all 0.1s linear 0.1s;
+    }
+    .add-bookmark{
+        border:0 !important;
+    }
+    .slick-slide img{
+        border:3px solid #b5975a;
+    }
+.add-bookmark:hover {
+    border: 0 !important;
+    text-decoration: none;
+}
+
+.slick-slide img, .slick-slide:hover, .slick-slide:focus, .add-bookmark, .add-bookmark:hover, .add-bookmark:focus {
+    outline: none !important;
+}
+
+#bookmark-window .form-control {
+    height: 30px;
+    margin-bottom: 0px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#bookmark-window .form-group {
+    margin-bottom: 10px;
+}
+
+#bookmark-window label {
+    color: #2380ff ;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+#bookmark-window .modal-body {
+    padding: 10px 10px 0 10px;
+}
+
+.modal-footer {
+    border-top: 0px solid #e5e5e5;
+    padding: 0 10px 10px;
+    text-align: center;
+}
+
+#bookmark-window .btn {
+    border-radius: 3px;
+    background: #2380ff none repeat scroll 0 0;
+    border: 0px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    width: 100px;
+}
+.bookmark-container .slick-slide{
+position:relative;
+}
+.bookmark-container  .close-bookmark{
+position: absolute;
+    right: 5px;
+    top: 5px;
+    color: #372902;
+    font-size:17px;
+    cursor:pointer;
+    overflow:hidden;
+    }

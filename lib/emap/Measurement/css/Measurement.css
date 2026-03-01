@@ -1,0 +1,47 @@
+﻿body {
+}
+.claro .dijitButtonText
+{
+    font-size:12px!important;
+}
+.dijitButtonText
+{
+    font-size:12px!important;
+}
+
+
+.esriMeasurementResultValue:before {
+  /*content: "Measure Result-1:";*/
+}
+
+/*.esriMeasurementButtonPane::after{
+    content:"1mt = 3.28 Ft || 1 ha = 10000 Sq mt || 1 Acre = 4046.9 Sq mt";
+        font-weight:bold;
+        padding:10px;
+        padding-left:40px;
+       color:navy;
+       
+}*/
+.esriMeasurementResultValue.LengthResultPrefix:before {
+  content: "Total Distance: ";
+  font-weight:bold;
+}
+.esriMeasurementResultValue.AreaResultPrefix:before {
+  content: "Area: ";
+  font-weight:bold;
+}
+#MeasureDiv
+{
+    padding-bottom:10px;
+}
+/*.esriMeasurementResultValue.PointResult:before {
+  content: "Coordinates:";
+}*/
+
+.esriMeasurementResultTable tr:FIRST-CHILD + tr{
+    display:none;
+}
+
+/*#dijit_Menu_2 .tr:nth-child(2) {
+display:none;
+}*/
